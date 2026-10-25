@@ -1,0 +1,18 @@
+[Unit]
+Description=Wedding eRSVP
+After=network.target
+
+[Service]
+User=rsvp
+WorkingDirectory=/opt/wedding-rsvp
+EnvironmentFile=/etc/wedding-rsvp.env
+ExecStart=/usr/bin/python3 /opt/wedding-rsvp/app.py
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/wedding-rsvp
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

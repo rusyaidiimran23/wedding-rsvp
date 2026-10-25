@@ -1,0 +1,1804 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // hide the hero until GSAP plays the intro (no flash on slow mobile data); never stay hidden > 3s
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("intro");
+    setTimeout(() => document.documentElement.classList.remove("intro"), 3000);
+  }
+</script>
+<meta name="theme-color" content="#050504">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050504'/%3E%3Cpath d='M32 6L52 32L32 58L12 32Z' fill='%23f2c14e'/%3E%3Cpath d='M32 17L44 32L32 47L20 32Z' fill='%23050504'/%3E%3Cpath d='M32 25L38 32L32 39L26 32Z' fill='%239e1b2c'/%3E%3C/svg%3E">
+<title>Siti Sarah &amp; Rusyaidi · Walimatulurus</title>
+<meta name="description" content="Walimatulurus Siti Sarah &amp; Rusyaidi · Ahad, 11 Julai 2027 · Pinewoods, Shah Alam">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&family=Pinyon+Script&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #050504;
+    --gold: #f2c14e;
+    --gold-hi: #ffe39a;
+    --gold-lo: #b8860b;
+    --text: #ece0b8;
+    --text-dim: #a99b70;
+    --red: #9e1b2c;
+    --red-hi: #e8828d;
+    --line: rgba(242, 193, 78, 0.4);
+    --metal: linear-gradient(110deg, #b8860b 0%, #f2c14e 18%, #fff3b0 28%, #ffd34d 38%, #c8901a 58%, #ffe07a 78%, #b8860b 100%);
+    --jawi: Amiri, "Scheherazade New", serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  .intro .hero { visibility: hidden; }
+  label, button, a { -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text); overflow-x: hidden;
+    font-family: Jost, system-ui, sans-serif; line-height: 1.55;
+    /* shown if WebGL is unavailable */
+    background:
+      radial-gradient(ellipse 70% 45% at 60% 18%, rgba(242, 193, 78, .14), transparent 65%),
+      radial-gradient(ellipse 90% 40% at 50% 85%, rgba(242, 193, 78, .07), transparent 70%),
+      linear-gradient(180deg, #0b0c08, var(--night));
+  }
+  svg { display: block; }
+  #bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; display: block; }
+
+  .gold {
+    background: var(--metal); background-size: 260% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 9s linear infinite;
+  }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -160% 0; } }
+
+  /* ================= hero ================= */
+  .kepala {
+    height: 30px; position: relative; z-index: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-width='1.2'%3E%3Cpath d='M0 3H48M0 7H48M0 61H48'/%3E%3Cpath d='M2 59L24 12L46 59'/%3E%3Cpath d='M7 59L24 22L41 59' stroke-opacity='.6'/%3E%3C/g%3E%3Cpath d='M13 59L24 34L35 59Z' fill='%23f2c14e' fill-opacity='.55'/%3E%3Cpath d='M24 44L28 50L24 56L20 50Z' fill='%239e1b2c'/%3E%3Cpath d='M0 15L5 21L0 27ZM48 15L43 21L48 27Z' fill='%23f2c14e'/%3E%3C/svg%3E") repeat-x center / 23px 30px;
+    opacity: .9;
+  }
+  .kepala.flip { transform: scaleY(-1); }
+
+  .hero { position: relative; z-index: 1; min-height: 100svh; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 16px 40px; }
+  .bismillah { font-family: var(--jawi); font-size: 1.3rem; line-height: 1.6; }
+  .walimah-jawi { font-family: var(--jawi); font-weight: 700; font-size: clamp(2.5rem, 12vw, 3.6rem); line-height: 1.4; margin-top: 2px; }
+  .eyebrow { font-family: Cinzel, serif; font-weight: 600; font-size: .78rem; letter-spacing: .5em; margin: -2px -.5em 0 0; text-transform: uppercase; }
+
+  .frame { position: relative; width: min(300px, 80vw); margin: 26px auto 0; }
+  .arch { width: 100%; overflow: visible; }
+  .frame .names {
+    position: absolute; inset: 22% 0 0 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 6%;
+  }
+  .frame::before { /* soft dark pool behind the names for legibility */
+    content: ""; position: absolute; left: 6%; right: 6%; top: 30%; bottom: 6%;
+    background: radial-gradient(ellipse at center, rgba(5, 5, 4, .45), transparent 70%); pointer-events: none;
+  }
+  h1 { margin: 0; font-weight: 400; line-height: 1; position: relative; }
+  .script { display: block; font-family: "Pinyon Script", cursive; font-size: clamp(2.6rem, 11.5vw, 3.4rem); line-height: 1.05;
+    padding: .06em .14em .36em; margin-bottom: -.3em; }   /* room for the y tail: gold text is only painted inside its box */
+  .name-jawi { display: block; font-family: var(--jawi); font-size: 1.2rem; line-height: 1.5; }
+  .amp { display: block; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.5rem; color: var(--red-hi); margin: 2px 0; }
+  .roses { position: absolute; bottom: -30px; width: 120px; pointer-events: none; overflow: visible; }
+  .roses.l { left: clamp(-52px, calc((100vw - 300px) / -2 + 8px), -30px); }
+  .roses.r { right: clamp(-52px, calc((100vw - 300px) / -2 + 8px), -30px); transform: scaleX(-1); }
+
+  .when {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+    width: min(360px, 100%); margin: 84px auto 0; font-family: Cinzel, serif; font-weight: 600;
+  }
+  .when .side { font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; padding: 7px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .when .day { font-size: 2.8rem; line-height: 1; }
+  .when .day small { display: block; font-size: .6rem; letter-spacing: .32em; margin-top: 6px; }
+  .date-jawi { font-family: var(--jawi); font-size: 1.2rem; margin-top: 12px; }
+  .venue { margin-top: 8px; font-family: Cinzel, serif; font-weight: 600; font-size: 1.1rem; letter-spacing: .16em; }
+  .venue small { display: block; font-family: Jost, sans-serif; font-weight: 400; font-size: .76rem; letter-spacing: .1em; color: var(--text-dim); }
+  .cue { margin-top: auto; padding-top: 34px; font-family: Cinzel, serif; font-size: .64rem; letter-spacing: .4em; color: var(--text-dim); text-decoration: none; }
+  .cue span { display: block; width: 1px; height: 34px; margin: 10px auto 0; background: linear-gradient(var(--gold), transparent); animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+
+  /* ================= cover (shown until the guest opens the invitation) ================= */
+  .entry-overlay {
+    position: fixed; inset: 0; z-index: 99; overflow-y: auto; overscroll-behavior: contain;
+    display: flex; flex-direction: column; align-items: center; padding: 40px 16px;
+    background:
+      radial-gradient(ellipse 50% 38% at 50% 44%, rgba(242, 193, 78, .1), transparent 72%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, transparent 40%, rgba(0, 0, 0, .7)),
+      linear-gradient(180deg, rgba(5, 5, 4, .9), rgba(5, 5, 4, .76) 50%, rgba(5, 5, 4, .94));
+    transition: opacity 1.4s ease, visibility 1.4s ease;
+  }
+  .entry-overlay::before, .entry-overlay::after {
+    content: ""; position: fixed; pointer-events: none; border: 1px solid rgba(242, 193, 78, .32);
+    opacity: 0; animation: entry-in 2s ease .2s forwards;
+  }
+  .entry-overlay::before { inset: 14px; }
+  .entry-overlay::after { inset: 20px; border-color: rgba(242, 193, 78, .14); }
+  .entry-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .entry-overlay.hidden .entry-scene { transform: scale(1.04); filter: blur(3px); }
+  .entry-scene { transition: transform 1.4s ease, filter 1.4s ease; }
+  .entry-mark { width: 22px; height: 22px; margin: 0 0 22px; filter: drop-shadow(0 0 10px rgba(242, 193, 78, .5)); }
+  .entry-active > .kepala, .entry-active > .hero, .entry-active > .ayat,
+  .entry-active > .jemputan, .entry-active > main, .entry-active > .ucapan,
+  .entry-active > footer { visibility: hidden; }
+  .entry-active { overflow: hidden; }
+
+  .entry-scene { width: min(360px, 100%); margin: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .entry-bismillah { margin: 0; font-family: var(--jawi); font-size: 1.1rem; line-height: 1.7; }
+  .entry-kicker { margin: 30px -.5em 0 0; font-family: Cinzel, serif; font-weight: 600; font-size: .62rem; letter-spacing: .5em; text-transform: uppercase; color: var(--text-dim); }
+  .entry-names { margin: 22px 0 0; font-weight: 400; }
+  .entry-names .script { font-size: clamp(2.8rem, 13vw, 3.6rem); filter: drop-shadow(0 0 18px rgba(242, 193, 78, .28)); }
+  .entry-names .amp { font-size: 1.4rem; margin: 0; }
+  .entry-names-jawi { margin: 14px 0 0; font-family: var(--jawi); font-size: 1.25rem; line-height: 1.6; color: var(--gold); opacity: .8; }
+  .entry-scene .divider { width: 150px; margin: 30px auto 0; }
+  .entry-date { margin: 22px -.3em 0 0; font-family: Cinzel, serif; font-weight: 600; font-size: .9rem; letter-spacing: .3em; }
+
+  .entry-guest { margin: 34px 0 0; }
+  .entry-guest[hidden] { display: none; }
+  .entry-guest small { display: block; font-family: Cinzel, serif; font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text-dim); }
+  .entry-guest strong { display: block; margin-top: 6px; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1.4rem; line-height: 1.25; color: var(--gold-hi); overflow-wrap: anywhere; }
+
+  button.entry-open {
+    width: auto; margin: 42px 0 0; padding: 15px 38px 15px calc(38px + .38em);
+    background: rgba(242, 193, 78, .04); color: var(--gold-hi);
+    font-weight: 600; font-size: .74rem; letter-spacing: .38em;
+    box-shadow: inset 0 0 0 1px rgba(242, 193, 78, .7), inset 0 0 0 4px rgba(5, 5, 4, .9), inset 0 0 0 5px rgba(242, 193, 78, .25), 0 0 30px rgba(242, 193, 78, .12);
+    transition: background .4s ease, color .4s ease, box-shadow .4s ease;
+  }
+  button.entry-open::after { background: linear-gradient(100deg, transparent, rgba(255, 227, 154, .22), transparent); }
+  button.entry-open:hover { background: rgba(242, 193, 78, .14); color: #fff6d6;
+    box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 4px rgba(5, 5, 4, .9), inset 0 0 0 5px rgba(242, 193, 78, .45), 0 0 44px rgba(242, 193, 78, .3); }
+  .entry-open:focus-visible { outline: 1px solid var(--gold-hi); outline-offset: 6px; }
+
+  /* slow, staggered arrival */
+  .entry-scene > * { opacity: 0; animation: entry-in 1.4s ease forwards; }
+  .entry-scene > :nth-child(1) { animation-delay: .2s; }
+  .entry-scene > :nth-child(2) { animation-delay: .6s; }
+  .entry-scene > :nth-child(3) { animation-delay: 1s; }
+  .entry-scene > :nth-child(4) { animation-delay: 1.4s; }
+  .entry-scene > :nth-child(n+5) { animation-delay: 1.8s; }
+  .entry-scene > :nth-child(n+7) { animation-delay: 2.3s; }
+  @keyframes entry-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* music toggle, shown once the invitation is open */
+  button.music {
+    position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 46px; height: 46px; min-height: 0; padding: 0; margin: 0;
+    display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%;
+    background: rgba(5, 5, 4, .72); box-shadow: 0 0 18px rgba(242, 193, 78, .18); color: var(--gold); cursor: pointer;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  button.music::after { display: none; }
+  button.music[hidden] { display: none; }
+  .music svg { width: 20px; height: 20px; }
+  .music.playing svg { animation: spin 6s linear infinite; }
+  .music .slash { display: none; }
+  .music:not(.playing) .slash { display: inline; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-height: 640px) {
+    .entry-kicker, .entry-names, .entry-guest, button.entry-open { margin-top: 18px; }
+    .entry-mark { margin-bottom: 12px; }
+    .entry-scene .divider { margin-top: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry-overlay, .entry-overlay::before, .entry-overlay::after, .entry-scene, .entry-scene > *, .music.playing svg { animation: none; transition: none; opacity: 1; }
+  }
+
+  /* ================= card ================= */
+  main { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 50px 16px 60px; }
+  .card {
+    position: relative; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-opacity='.075'%3E%3Cpath d='M0 9L9 0L18 9L9 18Z'/%3E%3Cpath d='M9 6L12 9L9 12L6 9Z'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='.9' fill='%23f2c14e' fill-opacity='.12'/%3E%3Ccircle cx='18' cy='18' r='.9' fill='%23f2c14e' fill-opacity='.12'/%3E%3C/svg%3E") repeat center / 18px 18px, linear-gradient(180deg, rgba(40, 31, 17, .9), rgba(34, 26, 14, .92));
+    -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid rgba(242, 193, 78, .55);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 80px rgba(242, 193, 78, .07), inset 0 0 0 5px rgba(7, 7, 5, .5), inset 0 0 0 6px rgba(242, 193, 78, .22);
+  }
+  .medallion { position: absolute; left: 50%; top: -50px; width: 180px; transform: translateX(-50%); pointer-events: none; }
+  .card .kepala { margin: 58px 22px 0; height: 24px; background-size: 18px 24px; }
+  .card .kepala.flip { margin: 0 22px 22px; }
+  .card-body { padding: 26px 30px 12px; }
+  .q { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.9rem; line-height: 1.2; text-align: center; margin: 0; }
+  .q-jawi { text-align: center; font-family: var(--jawi); font-size: 1.35rem; line-height: 1.6; margin: 4px 0 24px; }
+
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 26px; }
+  .choice input, .sides input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice label, .sides label {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    border: 1px solid rgba(242, 193, 78, .55); cursor: pointer; background: rgba(255, 236, 190, .07);
+    transition: background .25s, border-color .25s, color .25s, box-shadow .25s, transform .15s;
+  }
+  .choice label:active, .sides label:active { transform: scale(.98); }
+  .choice label { padding: 14px 8px 10px; min-height: 80px; color: var(--gold-hi); font-weight: 500; }
+  .opt-jawi { font-family: var(--jawi); font-size: 1rem; line-height: 1.5; color: var(--gold); font-weight: 400; }
+  .choice label:hover, .sides label:hover { border-color: rgba(242, 193, 78, .85); }
+  .choice input:checked + label {
+    background: linear-gradient(180deg, #fff1a8, #ffd34d 45%, #d99a1e); border-color: var(--gold-hi); color: #1b1305;
+    box-shadow: 0 0 34px rgba(242, 193, 78, .35);
+  }
+  .choice input:checked + label .opt-jawi { color: #4a3508; }
+  .choice input:focus-visible + label, .sides input:focus-visible + label { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+  .field { margin-bottom: 18px; }
+  .field > label, .legend { display: block; font-family: Cinzel, serif; font-weight: 600; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .opt { text-transform: none; letter-spacing: 0; font-family: Jost, sans-serif; font-weight: 400; color: var(--text-dim); }
+  .hint { font-size: .8rem; color: #cdbf94; margin-top: 6px; }
+  input[type=text], input[type=tel], select, textarea {
+    width: 100%; font: inherit; font-size: 16px; /* 16px stops iOS zooming on focus */ color: var(--gold-hi); padding: 12px 13px;
+    background: rgba(255, 236, 190, .1); border: 1px solid rgba(242, 193, 78, .62); border-radius: 0;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input::placeholder, textarea::placeholder { color: #b9a878; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242, 193, 78, .15), 0 0 22px rgba(242, 193, 78, .12); }
+  select option { background: #15130b; color: var(--gold-hi); }
+  textarea { resize: vertical; min-height: 84px; }
+  .sides { display: flex; gap: 8px; }
+  .sides label { flex: 1; padding: 10px 4px 8px; color: var(--gold-hi); font-size: .92rem; }
+  .sides input:checked + label { border-color: var(--gold); background: rgba(242, 193, 78, .12); box-shadow: inset 0 -2px 0 var(--red), 0 0 20px rgba(242, 193, 78, .16); }
+  .hp { position: absolute; left: -9999px; }
+
+  button {
+    position: relative; overflow: hidden;
+    width: 100%; font-family: Cinzel, serif; font-weight: 700; font-size: .92rem; letter-spacing: .26em; text-transform: uppercase;
+    padding: 16px; border: 0; cursor: pointer; margin-top: 10px; color: #1b1305;
+    background: linear-gradient(180deg, #fff1a8, #ffd34d 45%, #d99a1e);
+    box-shadow: 0 10px 34px rgba(242, 193, 78, .28), inset 0 0 0 1px rgba(255, 248, 210, .7), inset 0 0 0 4px rgba(184, 134, 11, .45);
+    transition: transform .15s, box-shadow .2s, opacity .2s;
+  }
+  button::after { /* light sweep */
+    content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+    animation: sweep 3.8s ease-in-out infinite;
+  }
+  @keyframes sweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  button:hover { box-shadow: 0 12px 42px rgba(242, 193, 78, .42), inset 0 0 0 1px rgba(255, 248, 210, .7), inset 0 0 0 4px rgba(184, 134, 11, .45); }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .6; cursor: default; }
+  .error { color: var(--red-hi); font-size: .9rem; margin-top: 14px; min-height: 1.2em; text-align: center; }
+
+  .done { text-align: center; padding-bottom: 20px; }
+  .done h2 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 3.2rem; margin: 0; }
+  .done .ms { font-family: var(--jawi); font-size: 1.3rem; margin: 0 0 12px; }
+  .done p { margin: 0 0 14px; }
+  .link { background: none; box-shadow: none; color: var(--gold); width: auto; padding: 12px 16px; min-height: 44px; font-family: Jost, sans-serif; font-weight: 400; font-size: .9rem;
+    letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; }
+  .link::after { display: none; }
+  .link:hover { box-shadow: none; }
+  .invite { text-align: center; padding: 24px 24px 0; }
+  .invite-for { font-family: Cinzel, serif; font-weight: 600; font-size: .64rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text-dim); }
+  .invite-name { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.65rem; line-height: 1.25; margin: 4px 0 6px; }
+  .invite-seats { display: inline-block; font-size: .82rem; color: var(--gold-hi); border: 1px solid var(--line); padding: 4px 12px; }
+  .invite-seats.full { color: var(--red-hi); border-color: rgba(232, 130, 141, .5); }
+  .closed { text-align: center; padding: 30px; font-family: "Cormorant Garamond", serif; font-size: 1.2rem; color: var(--gold); }
+
+  footer { position: relative; z-index: 1; text-align: center; padding: 30px 16px 0; }
+  footer .tk-jawi { font-family: var(--jawi); font-size: 1.7rem; margin: 0; line-height: 1.5; }
+  footer .tk { margin: 0; font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--text-dim); }
+  footer .sig { font-family: "Pinyon Script", cursive; font-size: 2rem; margin: 6px 0 36px; }
+  footer .kepala { margin: 0 -16px; }
+  [hidden] { display: none !important; }
+
+
+  /* ================= ayat on kain songket ================= */
+  .ayat { position: relative; z-index: 1; max-width: 560px; margin: 30px auto 0; padding: 0 16px; }
+  .kain-band {
+    height: 80px; opacity: .95;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cpath d='M0 3H48M0 7H48M0 61H48' fill='none' stroke='%23f2c14e' stroke-width='1.2'/%3E%3Cpath d='M2 59L24 12L46 59' fill='none' stroke='%23f2c14e' stroke-width='1.2'/%3E%3Cpath d='M7 59L24 22L41 59' fill='none' stroke='%23f2c14e' stroke-opacity='.6' stroke-width='1.2'/%3E%3Cpath d='M13 59L24 34L35 59Z' fill='%23f2c14e' fill-opacity='.55'/%3E%3Cpath d='M24 44L28 50L24 56L20 50Z' fill='%239e1b2c'/%3E%3Cpath d='M0 15L5 21L0 27ZM48 15L43 21L48 27Z' fill='%23f2c14e'/%3E%3C/svg%3E") repeat-x top / 24px 32px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 1H24M0 15H24' stroke='%23f2c14e' stroke-opacity='.7'/%3E%3Cpath d='M12 3L18 8L12 13L6 8Z' fill='none' stroke='%23f2c14e'/%3E%3Cpath d='M12 6L14 8L12 10L10 8Z' fill='%239e1b2c'/%3E%3Cpath d='M0 8L3 5.5M0 8L3 10.5M24 8L21 5.5M24 8L21 10.5' stroke='%23f2c14e' stroke-opacity='.6'/%3E%3C/svg%3E") repeat-x center / 24px 16px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cg transform='matrix(1 0 0 -1 0 64)'%3E%3Cpath d='M0 3H48M0 7H48M0 61H48' fill='none' stroke='%23f2c14e' stroke-width='1.2'/%3E%3Cpath d='M2 59L24 12L46 59' fill='none' stroke='%23f2c14e' stroke-width='1.2'/%3E%3Cpath d='M7 59L24 22L41 59' fill='none' stroke='%23f2c14e' stroke-opacity='.6' stroke-width='1.2'/%3E%3Cpath d='M13 59L24 34L35 59Z' fill='%23f2c14e' fill-opacity='.55'/%3E%3Cpath d='M24 44L28 50L24 56L20 50Z' fill='%239e1b2c'/%3E%3Cpath d='M0 15L5 21L0 27ZM48 15L43 21L48 27Z' fill='%23f2c14e'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom / 24px 32px;
+  }
+  .kain {
+    position: relative; text-align: center; padding: 50px 40px 46px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-opacity='.075'%3E%3Cpath d='M0 9L9 0L18 9L9 18Z'/%3E%3Cpath d='M9 6L12 9L9 12L6 9Z'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='.9' fill='%23f2c14e' fill-opacity='.12'/%3E%3Ccircle cx='18' cy='18' r='.9' fill='%23f2c14e' fill-opacity='.12'/%3E%3C/svg%3E") repeat center / 18px 18px, linear-gradient(180deg, rgba(20, 12, 6, .78), rgba(8, 6, 4, .82));
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .kain::before, .kain::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24'%3E%3Cpath d='M1 0V24M15 0V24' stroke='%23f2c14e' stroke-opacity='.65'/%3E%3Cpath d='M8 3L13.5 12L8 21L2.5 12Z' fill='none' stroke='%23f2c14e'/%3E%3Cpath d='M8 8.5L10 12L8 15.5L6 12Z' fill='%239e1b2c'/%3E%3C/svg%3E") repeat-y center / 16px 24px;
+  }
+  .kain::before { left: 10px; } .kain::after { right: 10px; }
+  .sprig { position: absolute; width: 110px; pointer-events: none; overflow: visible; z-index: 1; }
+  .sprig.tl { top: -30px; left: -8px; }
+  .sprig.br { bottom: -30px; right: -8px; transform: rotate(180deg); }
+  .bismi-small { font-family: Cinzel, serif; font-size: .64rem; letter-spacing: .4em; color: var(--text-dim); margin: 0 0 14px; text-transform: uppercase; }
+  .ayat-ar { font-family: "Amiri Quran", Amiri, serif; font-size: clamp(1.55rem, 6.6vw, 2.15rem); line-height: 2.25; margin: 0 0 16px; }
+  .ayat-ms { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1.14rem; line-height: 1.6; color: var(--gold-hi); margin: 0 0 10px; }
+  .ayat-en { font-size: .86rem; line-height: 1.6; color: var(--text-dim); margin: 0 0 18px; }
+  .ayat-ref { font-family: Cinzel, serif; font-weight: 600; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; margin: 0; }
+  @media (max-width: 380px) { .kain { padding: 46px 32px 42px; } .kain::before { left: 7px; } .sprig.tl { left: -4px; } .sprig.br { right: -4px; } .kain::after { right: 7px; } }
+
+  /* ================= jemputan: warkah diraja on aged paper ================= */
+  .jemputan { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 90px 24px 70px; text-align: center; }
+  .jemputan {
+    --ink: #3a2312; --ink-soft: #6a4a2c; --rubric: #7a1820; --leaf-line: rgba(138, 93, 20, .55);
+    --leaf: linear-gradient(110deg, #5a3705 0%, #8a5d14 22%, #a87a22 34%, #c4922e 40%, #956414 52%, #6e4509 66%, #9c6e1c 82%, #5a3705 100%); }
+  .warkah {
+    position: relative; display: flow-root; color: var(--ink);
+    background:
+      radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(110, 66, 20, .28) 85%, rgba(80, 44, 12, .5) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .32  0 0 0 0 .12  0 0 0 .32 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E") center / 600px 600px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .28  0 0 0 0 .12  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #e9d6a8, #f1e2bc 30%, #efdeb4 70%, #e4cd9a);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .7), 0 0 90px rgba(242, 193, 78, .12);
+  }
+  /* shade where the paper meets each roll */
+  .warkah::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(70, 40, 12, .38), transparent 22px, transparent calc(100% - 22px), rgba(70, 40, 12, .38)); }
+  /* ruled frame: gold leaf line with a fine red rule inside */
+  .bingkai { position: absolute; inset: 22px 16px; pointer-events: none;
+    border: 1.5px solid var(--leaf-line); outline: 1px solid rgba(122, 24, 32, .45); outline-offset: -5px; }
+  .sudut { position: absolute; width: 24px; height: 24px; overflow: visible; }
+  .sudut.tl { top: -12.75px; left: -12.75px; }
+  .sudut.tr { top: -12.75px; right: -12.75px; }
+  .sudut.bl { bottom: -12.75px; left: -12.75px; }
+  .sudut.br { bottom: -12.75px; right: -12.75px; }
+  .warkah .kepala { position: relative; margin: 36px 30px 0; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cg fill='none' stroke='%239a6a18' stroke-width='1.1'%3E%3Cpath d='M0 3H48M0 7H48M0 61H48'/%3E%3Cpath d='M2 59L24 12L46 59'/%3E%3Cpath d='M7 59L24 22L41 59' stroke-opacity='.55'/%3E%3C/g%3E%3Cpath d='M13 59L24 34L35 59Z' fill='%23a8761a' fill-opacity='.45'/%3E%3Cpath d='M24 44L28 50L24 56L20 50Z' fill='%237a1820' fill-opacity='.85'/%3E%3Cpath d='M0 15L5 21L0 27ZM48 15L43 21L48 27Z' fill='%239a6a18'/%3E%3C/svg%3E") repeat-x center / 17px 22px; opacity: .9; }
+  .warkah .kepala.flip { margin: 0 30px 36px; }
+  .warkah-body { position: relative; padding: 24px 38px 28px; }
+
+  /* scroll: polished kayu rod with gold-capped ends, paper wound round it */
+  .gulung { position: absolute; left: -15px; right: -15px; height: 30px; z-index: 2; pointer-events: none; }
+  .gulung.atas { top: -17px; } .gulung.bawah { bottom: -17px; }
+  .gulung .rod { position: absolute; left: 0; right: 0; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .0) 0%, rgba(255, 240, 210, .45) 22%, rgba(255, 255, 255, .08) 40%, rgba(0, 0, 0, .0) 60%, rgba(0, 0, 0, .45) 100%),
+      linear-gradient(90deg, #8a5d14 0, #e0b860 6px, #b8862a 9px, #6a430a 13px, #3a1c0c 15px, #2a130a 50%, #3a1c0c calc(100% - 15px), #6a430a calc(100% - 13px), #b8862a calc(100% - 9px), #e0b860 calc(100% - 6px), #8a5d14 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .55); }
+  .gulung .rod::before, .gulung .rod::after { content: ""; position: absolute; top: 50%; width: 9px; height: 18px; margin-top: -9px; border-radius: 45%;
+    background: radial-gradient(ellipse 60% 50% at 40% 32%, #fff1c2 0%, #e2b552 28%, #a8761a 60%, #5e3a06 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .55); }
+  .gulung .rod::before { left: -6px; } .gulung .rod::after { right: -6px; }
+  .gulung .roll { position: absolute; left: 15px; right: 15px; top: 3px; bottom: 3px; border-radius: 4px / 12px;
+    background:
+      linear-gradient(180deg, rgba(60, 34, 10, .55) 0%, rgba(255, 248, 225, .35) 30%, rgba(255, 255, 255, .12) 45%, rgba(60, 34, 10, .2) 70%, rgba(40, 22, 6, .6) 100%),
+      repeating-linear-gradient(90deg, transparent 0 3px, rgba(90, 55, 20, .05) 3px 4px),
+      linear-gradient(90deg, #cdb07a, #ead6a6 6%, #ead6a6 94%, #cdb07a);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .45), inset 3px 0 4px rgba(70, 40, 12, .35), inset -3px 0 4px rgba(70, 40, 12, .35); }
+
+  /* ink & gold-leaf typography */
+  .warkah .gold { background-image: var(--leaf); }
+  .jm-kepala-surat { font-family: var(--jawi); font-weight: 700; font-size: 1.05rem; line-height: 1.6; margin: 0 auto 4px; padding: 0 .4em; display: table; }
+  .jm-pantun { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 700; font-size: 1.2rem; line-height: 1.7; margin: 26px auto 0; padding: 0 .2em; }
+  .jm-salam { font-family: var(--jawi); font-weight: 700; font-size: clamp(1.5rem, 6.4vw, 2rem); line-height: 1.9; margin: 0; padding: 0 .2em; }
+  .jm-salam-rumi { font-family: Cinzel, serif; font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--rubric); margin: 0 0 24px; }
+  .jm-prose { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1.12rem; line-height: 1.65; color: var(--ink); margin: 0 auto 22px; max-width: 380px; }
+  .jm-parents { margin: 0 0 20px; }
+  .jm-name { font-family: Cinzel, serif; font-weight: 700; font-size: clamp(.9rem, 3.8vw, 1.04rem); letter-spacing: .06em; line-height: 1.5; margin: 0 0 8px; }
+  .jm-amp { display: block; color: var(--rubric); -webkit-text-fill-color: var(--rubric); font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 1.6rem; letter-spacing: 0; line-height: 1.15; }
+  .jm-role { display: inline-block; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: .98rem; color: var(--ink-soft); margin: 0;
+    padding: 1px 14px; border-top: 1px solid var(--leaf-line); border-bottom: 1px solid var(--leaf-line); }
+  .jm-bersama { display: flex; align-items: center; gap: 12px; margin: 6px auto 20px; max-width: 300px; }
+  .jm-bersama::before, .jm-bersama::after { content: ""; flex: 1; height: 1px; }
+  .jm-bersama::before { background: linear-gradient(90deg, transparent, #9a6a18); }
+  .jm-bersama::after { background: linear-gradient(270deg, transparent, #9a6a18); }
+  .jm-bersama span { font-family: Cinzel, serif; font-weight: 700; font-size: .72rem; letter-spacing: .45em; margin-right: -.45em; text-transform: uppercase; color: var(--rubric); white-space: nowrap; }
+
+  .jm-couple { margin: 4px 0 24px; }
+  .jm-couple .divider { width: 150px; margin: 0 auto; }
+  .jm-couple .script { font-size: clamp(2.5rem, 11vw, 3.2rem); line-height: 1.1; margin: 8px 0 -.3em; }
+  .jm-couple .amp { margin: 4px 0 0; color: var(--rubric); }
+  .jm-couple .divider:last-child { margin-top: 14px; }
+  .jm-nasab { font-family: Cinzel, serif; font-weight: 700; font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+
+  .jm-majlis { margin: 0 0 4px; padding: 20px 8px 2px; border-top: 3px double var(--leaf-line); border-bottom: 3px double var(--leaf-line); }
+  .jm-majlis .jm-prose { margin-bottom: 6px; font-size: 1.04rem; }
+  .jm-when { font-family: Cinzel, serif; font-weight: 700; font-size: clamp(.92rem, 3.9vw, 1.08rem); letter-spacing: .1em; line-height: 1.6; margin: 0 0 18px; }
+  .jm-when i { font-style: normal; opacity: .6; padding: 0 .3em; }
+  .jm-when small { display: block; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1rem; letter-spacing: 0; color: var(--ink-soft); }
+  .jm-when small.jm-time { font-family: Cinzel, serif; font-style: normal; font-weight: 700; font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; color: var(--rubric); margin-top: 4px; }
+  .jm-kasut { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: .98rem; line-height: 1.5; color: var(--ink-soft); margin: -8px 0 20px; }
+  .jm-kasut + .jm-kasut { margin-top: -12px; }
+  .jm-kasut b { color: var(--rubric); font-weight: 700; }
+  .jm-kasut span { display: inline-block; margin-top: 4px; font-family: Cinzel, serif; font-style: normal; font-weight: 600; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rubric); }
+  .jm-doa { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: 1rem; line-height: 1.65; color: var(--ink-soft); margin: 24px auto 0; max-width: 340px; }
+  @media (max-width: 380px) {
+    .warkah-body { padding: 22px 28px 26px; }
+    .warkah .kepala { margin-left: 32px; margin-right: 32px; }
+    .bingkai { inset: 22px 12px; }
+  }
+
+
+
+  /* ================= no. of pax stepper + wish option ================= */
+  .stepper { display: grid; grid-template-columns: 52px 1fr 52px; border: 1px solid rgba(242, 193, 78, .62); background: rgba(255, 236, 190, .1); }
+  .stepper input { width: 100%; min-width: 0; color: var(--gold-hi); border: 0; background: none; text-align: center; font-family: Cinzel, serif; font-weight: 700; font-size: 1.5rem !important; padding: 8px 0; -moz-appearance: textfield; appearance: textfield; }
+  .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .stepper input:focus { box-shadow: none; }
+  button.step { width: 52px; height: 52px; margin: 0; padding: 0; font-family: Jost, sans-serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0;
+    color: var(--gold-hi); background: rgba(242, 193, 78, .08); box-shadow: none; }
+  button.step::after { display: none; }
+  button.step:hover { background: rgba(242, 193, 78, .18); box-shadow: none; }
+  button.step:disabled { opacity: .3; }
+  .field > label.check { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; font-size: .86rem; color: #cdbf94; cursor: pointer; text-transform: none; letter-spacing: 0; font-family: Jost, sans-serif; font-weight: 400; }
+  .field > label.check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #f2c14e; flex: none; }
+
+  /* ================= doa & ucapan: charred papers on the wind ================= */
+  .ucapan { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 40px 16px 0; text-align: center; }
+  .ucapan h2 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(2.7rem, 11vw, 3.6rem); margin: 0; line-height: 1.2; }
+  .ucapan-sub { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--text-dim); margin: 0 0 6px; font-size: 1.05rem; }
+  .ucapan-tip { font-size: .74rem; color: var(--text-dim); opacity: .75; margin: 0; }
+  .papers { position: relative; height: min(76vh, 620px); overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 78%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 78%, transparent 100%); }
+  .paper-wrap { position: absolute; left: 0; top: 0; width: min(250px, 64vw); will-change: transform; cursor: pointer;
+    filter: drop-shadow(0 0 1.5px #ffb347) drop-shadow(0 0 8px rgba(255, 96, 20, .45)); -webkit-tap-highlight-color: transparent; }
+  .paper-wrap.held { z-index: 5; }
+  .paper-wrap.held .paper { transform: scale(1.07); }
+  .paper {
+    position: relative; padding: 28px 26px 30px; text-align: left; color: #2a170a; transition: transform .35s ease;
+    background:
+      radial-gradient(circle at var(--bx, 80%) var(--by, 20%), rgba(40, 18, 6, .6) 0, rgba(40, 18, 6, .25) 9%, transparent 20%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .08  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 78% 72% at 50% 46%, #f3e6c2 0%, #e4cc93 42%, #bf8f50 66%, #6a3a16 82%, #241005 93%, #0d0502 100%);
+  }
+  .paper .msg { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1.06rem; line-height: 1.45; margin: 0 0 10px; overflow-wrap: anywhere; }
+  .paper .who { font-family: Cinzel, serif; font-weight: 700; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: #5a3214; }
+  .paper .who::before { content: "— "; }
+  .spark { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffc46b; pointer-events: none;
+    box-shadow: 0 0 6px 2px rgba(255, 120, 30, .75); opacity: 0; animation: spark var(--d, 2.4s) ease-out var(--delay, 0s) infinite; }
+  @keyframes spark { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(var(--sx, 10px), -46px) scale(.3); opacity: 0; } }
+  .papers.still { height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; padding: 20px 0; -webkit-mask-image: none; mask-image: none; }
+  .papers.still .paper-wrap { position: relative; }
+
+  @media (max-width: 380px) {
+    .card-body { padding: 22px 18px 10px; }
+    .card .kepala { margin-left: 14px; margin-right: 14px; }
+    .choice label { font-size: .94rem; padding: 12px 6px 8px; }
+    .q { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gold, button::after, .cue span { animation: none; }
+  }
+</style>
+</head>
+<body class="entry-active">
+
+<div class="entry-overlay" id="entry-overlay">
+  <div class="entry-scene">
+    <svg class="entry-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6L52 32L32 58L12 32Z" fill="url(#goldG)"/><path d="M32 17L44 32L32 47L20 32Z" fill="#050504"/><path d="M32 25L38 32L32 39L26 32Z" fill="#9e1b2c"/></svg>
+    <p class="entry-bismillah gold" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p class="entry-kicker">Walimatulurus</p>
+    <h2 class="entry-names">
+      <span class="script gold">Siti Sarah</span>
+      <span class="amp">&amp;</span>
+      <span class="script gold">Rusyaidi</span>
+    </h2>
+    <p class="entry-names-jawi" lang="ms-Arab" dir="rtl">ستي سارة &amp; روشايدي</p>
+    <svg class="divider" viewBox="0 0 180 26" aria-hidden="true"><use href="#bunga"/></svg>
+    <p class="entry-date gold">11 · 07 · 2027</p>
+    <div class="entry-guest" id="entry-guest" hidden>
+      <small>Kepada · To</small>
+      <strong id="entry-guest-name"></strong>
+    </div>
+    <button type="button" class="entry-open" id="enter-button">Buka Undangan</button>
+  </div>
+</div>
+
+<button type="button" class="music playing" id="music" aria-label="Pause music" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+    <path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/><path class="slash" d="M4 4l16 16"/>
+  </svg>
+</button>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<!-- ================= shared artwork ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffd34d"/><stop offset=".75" stop-color="#d99a1e"/><stop offset="1" stop-color="#f2c14e"/>
+    </linearGradient>
+    <radialGradient id="petalFill" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="36">
+      <stop offset="0" stop-color="#5a1020"/><stop offset=".42" stop-color="#1c0a0d"/><stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="leafFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161a10"/><stop offset="1" stop-color="#060705"/></linearGradient>
+
+    <path id="petal" d="M0 0 C-22 -3 -27 -28 0 -34 C27 -28 22 -3 0 0Z" vector-effect="non-scaling-stroke"/>
+    <path id="lip" d="M-13 -27.5 Q0 -35.5 13 -27.5" fill="none" vector-effect="non-scaling-stroke"/>
+    <g id="ring">
+      <g><use href="#petal"/><use href="#lip"/></g>
+      <g transform="rotate(72)"><use href="#petal"/><use href="#lip"/></g>
+      <g transform="rotate(144)"><use href="#petal"/><use href="#lip"/></g>
+      <g transform="rotate(216)"><use href="#petal"/><use href="#lip"/></g>
+      <g transform="rotate(288)"><use href="#petal"/><use href="#lip"/></g>
+    </g>
+    <symbol id="rose" viewBox="-38 -38 76 76" overflow="visible">
+      <g fill="url(#petalFill)" stroke="#f2c14e" stroke-width="1">
+        <use href="#ring"/>
+        <use href="#ring" transform="rotate(36) scale(.7)"/>
+        <use href="#ring" transform="rotate(14) scale(.45)"/>
+        <circle r="7.5" vector-effect="non-scaling-stroke"/>
+        <path d="M-1 -1 C2 -5 7 -2 5 3 C3 7 -4 7 -6 2 C-8 -4 -2 -9 4 -8" fill="none" vector-effect="non-scaling-stroke"/>
+      </g>
+    </symbol>
+    <symbol id="bud" viewBox="-12 -16 24 32" overflow="visible">
+      <g stroke="#f2c14e" stroke-width="1">
+        <path d="M0 6 L0 15" fill="none"/>
+        <path d="M0 -14 C9 -10 9 2 0 6 C-9 2 -9 -10 0 -14Z" fill="url(#petalFill)"/>
+        <path d="M0 -14 C-3 -8 -2 0 0 6" fill="none"/>
+        <path d="M0 6 C-6 5 -10 -1 -9 -7 C-6 -2 -3 1 0 2 M0 6 C6 5 10 -1 9 -7 C6 -2 3 1 0 2" fill="url(#leafFill)"/>
+      </g>
+    </symbol>
+    <symbol id="leaf" viewBox="0 -12 60 24" overflow="visible">
+      <g stroke="#f2c14e" stroke-width="1">
+        <path d="M0 0 C15 -14 40 -14 60 0 C40 14 15 14 0 0Z" fill="url(#leafFill)" vector-effect="non-scaling-stroke"/>
+        <path d="M3 0 L55 0 M16 0 L24 -6 M29 0 L37 -7 M42 0 L49 -5 M16 0 L24 6 M29 0 L37 7 M42 0 L49 5" fill="none" stroke-opacity=".6" vector-effect="non-scaling-stroke"/>
+      </g>
+    </symbol>
+    <radialGradient id="petalRed" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="36">
+      <stop offset="0" stop-color="#c62a40"/><stop offset=".45" stop-color="#8a1426"/><stop offset="1" stop-color="#33050c"/>
+    </radialGradient>
+    <symbol id="roseRed" viewBox="-38 -38 76 76" overflow="visible">
+      <g fill="url(#petalRed)" stroke="#ffd34d" stroke-width="1">
+        <use href="#ring"/>
+        <use href="#ring" transform="rotate(36) scale(.7)"/>
+        <use href="#ring" transform="rotate(14) scale(.45)"/>
+        <circle r="7.5" vector-effect="non-scaling-stroke"/>
+        <path d="M-1 -1 C2 -5 7 -2 5 3 C3 7 -4 7 -6 2 C-8 -4 -2 -9 4 -8" fill="none" vector-effect="non-scaling-stroke"/>
+      </g>
+    </symbol>
+    <symbol id="budRed" viewBox="-12 -16 24 32" overflow="visible">
+      <g stroke="#ffd34d" stroke-width="1">
+        <path d="M0 6 L0 15" fill="none"/>
+        <path d="M0 -14 C9 -10 9 2 0 6 C-9 2 -9 -10 0 -14Z" fill="url(#petalRed)"/>
+        <path d="M0 -14 C-3 -8 -2 0 0 6" fill="none"/>
+        <path d="M0 6 C-6 5 -10 -1 -9 -7 C-6 -2 -3 1 0 2 M0 6 C6 5 10 -1 9 -7 C6 -2 3 1 0 2" fill="url(#leafFill)"/>
+      </g>
+    </symbol>
+    <symbol id="sprigRed" viewBox="0 0 110 80" overflow="visible">
+      <path d="M8 74 C30 60 46 44 70 36 C82 32 96 30 106 22" fill="none" stroke="#f2c14e" stroke-width="1.1"/>
+      <use href="#leaf" x="40" y="44" width="40" height="15" transform="rotate(-30 60 51)"/>
+      <use href="#leaf" x="16" y="48" width="34" height="13" transform="rotate(150 33 54)"/>
+      <use href="#leaf" x="78" y="26" width="30" height="12" transform="rotate(-20 93 32)"/>
+      <use href="#budRed" x="94" y="2" width="18" height="24" transform="rotate(40 103 14)"/>
+      <use href="#roseRed" x="44" y="12" width="34" height="34"/>
+      <use href="#roseRed" x="-6" y="44" width="46" height="46"/>
+      <use href="#rose" x="24" y="52" width="28" height="28"/>
+    </symbol>
+    <symbol id="cluster" viewBox="-70 -62 140 100" overflow="visible">
+      <use href="#leaf" x="-74" y="-6" width="58" height="22" transform="rotate(-160 -45 5)"/>
+      <use href="#leaf" x="12" y="6" width="56" height="21" transform="rotate(-8 40 16)"/>
+      <use href="#leaf" x="-18" y="-58" width="44" height="17" transform="rotate(-70 4 -50)"/>
+      <use href="#rose" x="-42" y="-46" width="84" height="84"/>
+      <use href="#roseRed" x="-68" y="-4" width="48" height="48"/>
+      <use href="#roseRed" x="16" y="-6" width="52" height="52"/>
+      <use href="#budRed" x="18" y="-58" width="20" height="28" transform="rotate(28 28 -44)"/>
+      <use href="#budRed" x="-58" y="-40" width="16" height="22" transform="rotate(-30 -50 -29)"/>
+    </symbol>
+    <symbol id="bunga" viewBox="0 0 180 26" overflow="visible">
+      <path d="M0 13 H62 M118 13 H180" stroke="url(#goldG)" stroke-opacity=".9"/>
+      <path d="M62 13 C70 5 78 5 80 10 C81 14 77 16 74 13 M118 13 C110 5 102 5 100 10 C99 14 103 16 106 13" fill="none" stroke="#f2c14e"/>
+      <g fill="none" stroke="#f2c14e">
+        <path d="M90 1 C93 6 93 9 90 13 C87 9 87 6 90 1Z"/><path d="M102 13 C97 16 94 16 90 13 C94 10 97 10 102 13Z"/>
+        <path d="M90 25 C87 20 87 17 90 13 C93 17 93 20 90 25Z"/><path d="M78 13 C83 10 86 10 90 13 C86 16 83 16 78 13Z"/>
+      </g>
+      <circle cx="90" cy="13" r="2" fill="#9e1b2c"/>
+    </symbol>
+    <symbol id="sudut" viewBox="-12 -12 24 24" overflow="visible">
+      <rect x="-9" y="-9" width="18" height="18" fill="#ecdab0" stroke="#8a5d14" stroke-width="1"/>
+      <rect x="-6.5" y="-6.5" width="13" height="13" fill="none" stroke="#7a1820" stroke-opacity=".6" stroke-width=".6"/>
+      <g fill="#a8761a" fill-opacity=".9">
+        <path d="M0 -5 C1.6 -3 1.6 -1.5 0 0 C-1.6 -1.5 -1.6 -3 0 -5Z"/><path d="M5 0 C3 1.6 1.5 1.6 0 0 C1.5 -1.6 3 -1.6 5 0Z"/>
+        <path d="M0 5 C-1.6 3 -1.6 1.5 0 0 C1.6 1.5 1.6 3 0 5Z"/><path d="M-5 0 C-3 -1.6 -1.5 -1.6 0 0 C-1.5 1.6 -3 1.6 -5 0Z"/>
+      </g>
+      <circle r="1" fill="#7a1820"/>
+    </symbol>
+    <symbol id="bungaDakwat" viewBox="0 0 180 26" overflow="visible">
+      <path d="M8 13 H62 M118 13 H172" stroke="#9a6a18" stroke-width=".8"/>
+      <path d="M62 13 C70 6 78 6 80 10 C81 14 77 16 74 13 M118 13 C110 6 102 6 100 10 C99 14 103 16 106 13" fill="none" stroke="#8a5d14" stroke-width=".9"/>
+      <g fill="none" stroke="#8a5d14" stroke-width=".9">
+        <path d="M90 2 C93 6 93 9 90 13 C87 9 87 6 90 2Z"/><path d="M101 13 C97 16 94 16 90 13 C94 10 97 10 101 13Z"/>
+        <path d="M90 24 C87 20 87 17 90 13 C93 17 93 20 90 24Z"/><path d="M79 13 C83 10 86 10 90 13 C86 16 83 16 79 13Z"/>
+      </g>
+      <circle cx="90" cy="13" r="1.6" fill="#7a1820"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="kepala" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bismillah gold" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <div class="walimah-jawi gold" lang="ms-Arab" dir="rtl">وليمة العروس</div>
+  <div class="eyebrow gold">Walimatulurus</div>
+
+  <div class="frame">
+    <svg class="arch" viewBox="0 -34 320 444" aria-hidden="true">
+      <g fill="none" stroke-linecap="round">
+        <path class="draw" d="M20 406 V170 C20 90 100 40 160 8 C220 40 300 90 300 170 V406" stroke="url(#goldG)" stroke-width="2"/>
+        <path class="draw" d="M34 406 V173 C34 100 109 56 160 28 C211 56 286 100 286 173 V406" stroke="url(#goldG)" stroke-width="1"/>
+        <path class="beads" d="M27 406 V171 C27 95 104 48 160 18 C216 48 293 95 293 171 V406" stroke="#ffd34d" stroke-width="2.4" stroke-dasharray="0 9"/>
+        <path class="draw" d="M4 406 H316" stroke="url(#goldG)" stroke-width="1.2"/>
+        <path class="draw" d="M146 -6 C130 -12 116 -3 121 8 C125 15 134 12 132 6 M174 -6 C190 -12 204 -3 199 8 C195 15 186 12 188 6" stroke="#f2c14e" stroke-width="1.1"/>
+      </g>
+      <g class="finial">
+        <path d="M160 -34 L174 -12 L160 10 L146 -12Z" fill="url(#goldG)"/>
+        <path d="M160 -25 L168 -12 L160 1 L152 -12Z" fill="#050504"/>
+        <path d="M160 -17 L163 -12 L160 -7 L157 -12Z" fill="#9e1b2c"/>
+      </g>
+    </svg>
+    <div class="names">
+      <h1>
+        <span class="script gold">Siti Sarah</span>
+        <span class="name-jawi gold" lang="ms-Arab">ستي سارة</span>
+        <span class="amp">&amp;</span>
+        <span class="script gold">Rusyaidi</span>
+        <span class="name-jawi gold" lang="ms-Arab">روشايدي</span>
+      </h1>
+    </div>
+    <svg class="roses l" viewBox="0 0 140 100" aria-hidden="true"><use href="#cluster"/></svg>
+    <svg class="roses r" viewBox="0 0 140 100" aria-hidden="true"><use href="#cluster"/></svg>
+  </div>
+
+  <div class="when">
+    <div class="side gold">Ahad<br>Sunday</div>
+    <div class="day gold">11<small>2027</small></div>
+    <div class="side gold">Julai<br>July</div>
+  </div>
+  <div class="date-jawi gold" lang="ms-Arab" dir="rtl">احد · ١١ جولاي ٢٠٢٧</div>
+  <div class="venue gold">Pinewoods<small>Shah Alam, Selangor</small></div>
+
+  <a class="cue" href="#rsvp">RSVP<span></span></a>
+</header>
+
+<section class="ayat reveal" id="ayat">
+  <div class="kain-band" aria-hidden="true"></div>
+  <div class="kain">
+    <svg class="sprig tl" viewBox="0 0 110 80" aria-hidden="true"><use href="#sprigRed"/></svg>
+    <svg class="sprig br" viewBox="0 0 110 80" aria-hidden="true"><use href="#sprigRed"/></svg>
+    <p class="ayat-ar gold" lang="ar" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
+    <p class="ayat-ms">“Wahai Tuhan kami, kurniakanlah kepada kami pasangan dan zuriat keturunan yang menjadi penyejuk mata, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.”</p>
+    <p class="ayat-en">Our Lord, grant us from our spouses and offspring the comfort of our eyes, and make us leaders of the righteous.</p>
+    <p class="ayat-ref gold">Surah Al-Furqan · 25:74</p>
+  </div>
+  <div class="kain-band" aria-hidden="true"></div>
+</section>
+
+<section class="jemputan reveal" id="jemputan">
+  <div class="warkah">
+    <div class="gulung atas" aria-hidden="true"><span class="rod"></span><span class="roll"></span></div>
+    <div class="gulung bawah" aria-hidden="true"><span class="rod"></span><span class="roll"></span></div>
+    <div class="bingkai" aria-hidden="true">
+      <svg class="sudut tl" viewBox="0 0 70 70"><use href="#sudut"/></svg>
+      <svg class="sudut tr" viewBox="0 0 70 70"><use href="#sudut"/></svg>
+      <svg class="sudut bl" viewBox="0 0 70 70"><use href="#sudut"/></svg>
+      <svg class="sudut br" viewBox="0 0 70 70"><use href="#sudut"/></svg>
+    </div>
+    <div class="kepala" aria-hidden="true"></div>
+
+    <div class="warkah-body">
+      <p class="jm-kepala-surat gold" lang="ar" dir="rtl">قوله الحق</p>
+      <p class="jm-salam gold" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ</p>
+      <p class="jm-salam-rumi">Assalamualaikum warahmatullahi wabarakatuh</p>
+
+      <p class="jm-prose">Dengan nama Allah Yang Maha Pemurah lagi Maha Mengasihani, serta dengan segala takzim dan sembah hormat, kami</p>
+
+      <div class="jm-parents">
+        <p class="jm-name gold">Kolonel Abdul Rahman Ibrahim(B)<span class="jm-amp">&amp;</span>Puspa Agus Salim</p>
+        <p class="jm-role">Ayahanda &amp; Bonda pengantin perempuan</p>
+      </div>
+
+      <p class="jm-bersama"><span>Bersama</span></p>
+
+      <div class="jm-parents">
+        <p class="jm-name gold">Imran Yeng bin Abdullah<span class="jm-amp">&amp;</span>Almarhumah Haslena binti Hasan</p>
+        <p class="jm-role">Ayahanda &amp; Bonda pengantin lelaki</p>
+      </div>
+
+      <p class="jm-prose">menyusun jari sepuluh, dengan penuh takzim menjemput Dato’, Datin, Tuan, Puan serta sahabat handai sekalian, sudi kiranya hadir menyerikan Majlis Walimatulurus anakanda kami yang dikasihi</p>
+
+      <div class="jm-couple">
+        <svg class="divider" viewBox="0 0 180 26" aria-hidden="true"><use href="#bungaDakwat"/></svg>
+        <p class="script gold">Siti Sarah</p>
+        <p class="jm-nasab">Abdul Rahman</p>
+        <span class="amp">&amp;</span>
+        <p class="script gold">Rusyaidi</p>
+        <p class="jm-nasab">bin Imran Yeng</p>
+        <svg class="divider" viewBox="0 0 180 26" aria-hidden="true"><use href="#bungaDakwat"/></svg>
+      </div>
+
+      <div class="jm-majlis">
+        <p class="jm-prose">Adapun majlis yang mulia ini akan berlangsung pada</p>
+        <p class="jm-when"><span class="gold">Ahad <i>·</i> 11 Julai 2027</span><small class="jm-time">12.00 tengah hari</small></p>
+        <p class="jm-prose">bertempat di</p>
+        <p class="jm-when"><span class="gold">Dewan Pinewoods</span><small>Shah Alam, Selangor</small></p>
+        <p class="jm-prose">dengan berpakaian</p>
+        <p class="jm-when"><span class="gold">Busana Tradisional</span><small>atau busana klasik yang bersesuaian</small></p>
+        <p class="jm-kasut">Busana tradisional lengkap amatlah dialu-alukan.</p>
+        <p class="jm-kasut">Adalah dimaklumkan, para tetamu hendaklah berkasut bertutup; berselipar tidaklah diperkenankan.</p>
+      </div>
+
+      <p class="jm-pantun gold">Pucuk pauh delima batu,<br>Anak sembilang di tapak tangan;<br>Dua hati kini bersatu,<br>Doa restu kami harapkan.</p>
+
+      <p class="jm-doa">Semoga kehadiran Tuan dan Puan menyerikan lagi majlis kami, dan diberkati Allah Subhanahu wa Ta‘ala hendaknya.</p>
+    </div>
+
+    <div class="kepala flip" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main id="rsvp">
+  <div class="card reveal">
+    <svg class="medallion" viewBox="0 0 140 100" aria-hidden="true"><use href="#cluster"/></svg>
+    <div class="kepala" aria-hidden="true"></div>
+
+    <p class="closed" id="closed" hidden>RSVPs are now closed.<br>If your plans have changed, please contact us directly.</p>
+    <p class="closed" id="need-invite" hidden></p>
+
+    <div class="invite" id="invite" hidden>
+      <div class="invite-for">Jemputan khas untuk · Specially invited</div>
+      <div class="invite-name gold" id="invite-name"></div>
+      <div class="invite-seats" id="invite-seats"></div>
+    </div>
+
+    <form class="card-body" id="form" novalidate>
+      <p class="q gold">Will you be joining us?</p>
+      <p class="q-jawi gold" lang="ms-Arab" dir="rtl">سوديكه اندا حاضير؟</p>
+
+      <div class="choice">
+        <input type="radio" name="attending" id="att-yes" value="yes">
+        <label for="att-yes">Yes, I'll be there<span class="opt-jawi" lang="ms-Arab" dir="rtl">ان شاء الله حاضير</span></label>
+        <input type="radio" name="attending" id="att-no" value="no">
+        <label for="att-no">Can't make it<span class="opt-jawi" lang="ms-Arab" dir="rtl">تيدق داڤت حاضير</span></label>
+      </div>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="012-345 6789" required>
+        <div class="hint">Plans change? Submit again with the same number to update your answer.</div>
+      </div>
+
+      <div class="field" id="side-field">
+        <span class="legend">You're a guest of the</span>
+        <div class="sides">
+          <input type="radio" name="side" id="side-groom" value="groom"><label for="side-groom">Groom<span class="opt-jawi" lang="ms-Arab" dir="rtl">ڤيهق للاكي</span></label>
+          <input type="radio" name="side" id="side-bride" value="bride"><label for="side-bride">Bride<span class="opt-jawi" lang="ms-Arab" dir="rtl">ڤيهق ڤرمڤوان</span></label>
+          <input type="radio" name="side" id="side-both" value="both"><label for="side-both">Both<span class="opt-jawi" lang="ms-Arab" dir="rtl">كدوا٢</span></label>
+        </div>
+      </div>
+
+      <div class="field" id="pax-field" hidden>
+        <label for="pax">No. of pax <span class="opt">(including you)</span></label>
+        <div class="stepper">
+          <button type="button" class="step" data-d="-1" aria-label="One less">−</button>
+          <input type="number" id="pax" name="pax" value="1" min="1" max="2" readonly aria-live="polite">
+          <button type="button" class="step" data-d="1" aria-label="One more">+</button>
+        </div>
+        <div class="hint" id="pax-hint">Count everyone who needs a seat, including children.</div>
+      </div>
+
+      <div class="field">
+        <label for="message">Doa &amp; ucapan <span class="opt">(optional)</span></label>
+        <textarea id="message" name="message" maxlength="500" placeholder="Your wishes for the couple"></textarea>
+        <label class="check"><input type="checkbox" id="show_message" checked> <span>Let my wish float on this page with my name</span></label>
+      </div>
+
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" id="submit">Send RSVP</button>
+      <div class="error" id="error" role="alert"></div>
+    </form>
+
+    <div class="card-body done" id="done" hidden>
+      <h2 class="gold" id="done-title"></h2>
+      <p class="ms gold" id="done-ms" lang="ms-Arab" dir="rtl"></p>
+      <p id="done-text"></p>
+      <button type="button" class="link" id="again">Change my answer</button>
+    </div>
+
+    <div class="kepala flip" aria-hidden="true"></div>
+  </div>
+</main>
+
+<section class="ucapan reveal" id="ucapan">
+  <h2 class="gold">Doa &amp; Ucapan</h2>
+  <p class="ucapan-sub">Wishes from our guests, carried on the mountain wind</p>
+  <p class="ucapan-tip">Tap a wish to hold it still</p>
+  <div class="papers" id="papers" aria-live="polite"></div>
+</section>
+
+<footer class="reveal">
+  <p class="tk-jawi gold" lang="ms-Arab" dir="rtl">تريما كاسيه</p>
+  <p class="tk">Terima kasih · Thank you</p>
+  <p class="sig gold">Siti Sarah &amp; Rusyaidi</p>
+  <div class="kepala flip" aria-hidden="true"></div>
+</footer>
+
+<!-- ================= RSVP form ================= -->
+<script>
+  const form = document.getElementById("form");
+  const errorEl = document.getElementById("error");
+  const paxField = document.getElementById("pax-field");
+  const paxInput = document.getElementById("pax");
+  let maxPax = 2;
+  const setPax = (v) => {
+    paxInput.value = Math.max(1, Math.min(maxPax, v));
+    paxField.querySelector('[data-d="-1"]').disabled = +paxInput.value <= 1;
+    paxField.querySelector('[data-d="1"]').disabled = +paxInput.value >= maxPax;
+  };
+  paxField.querySelectorAll(".step").forEach((b) => b.addEventListener("click", () => setPax(+paxInput.value + +b.dataset.d)));
+  setPax(1);
+  const submitBtn = document.getElementById("submit");
+
+  // personal invitation link: ?i=CODE
+  const inviteCode = (new URLSearchParams(location.search).get("i") || "").trim();
+  const needInvite = (html) => { form.hidden = true; const p = document.getElementById("need-invite"); p.innerHTML = html; p.hidden = false; };
+  const showInvite = (inv) => {
+    document.getElementById("invite").hidden = false;
+    document.getElementById("invite-name").textContent = inv.label;
+    document.getElementById("entry-guest-name").textContent = inv.label;
+    document.getElementById("entry-guest").hidden = false;
+    const seats = document.getElementById("invite-seats");
+    seats.classList.toggle("full", inv.seats_left <= 0);
+    seats.textContent = inv.seats_left > 0
+      ? `${inv.seats_left} of ${inv.max_pax} pax still open on this invitation`
+      : "This invitation is full. Already RSVP'd? Use the same phone number to update.";
+    maxPax = Math.min(maxPax, inv.max_pax); paxInput.max = maxPax; setPax(+paxInput.value);
+    document.getElementById("pax-hint").textContent = `Count everyone who needs a seat, including children. Up to ${maxPax} pax per RSVP.`;
+    if (inv.side) {
+      document.getElementById("side-" + inv.side).checked = true;
+      document.getElementById("side-field").hidden = true;
+    }
+  };
+  const loadInvite = () => fetch("api/invite?code=" + encodeURIComponent(inviteCode)).then(r => r.json());
+
+  Promise.all([fetch("api/config").then(r => r.json()), inviteCode ? loadInvite() : null]).then(([cfg, inv]) => {
+    maxPax = cfg.max_party; paxInput.max = maxPax; setPax(+paxInput.value);
+    if (cfg.closed) {
+      form.hidden = true;
+      document.getElementById("closed").hidden = false;
+    } else if (inviteCode) {
+      if (inv && inv.ok) showInvite(inv);
+      else needInvite("Pautan jemputan ini tidak sah.<br>This invitation link isn't valid. Please check the link you received.");
+    } else if (cfg.require_invite) {
+      needInvite("Sila gunakan pautan RSVP peribadi daripada jemputan anda.<br>Please use the personal RSVP link from your invitation.");
+    }
+  });
+
+  form.addEventListener("change", e => {
+    if (e.target.name === "attending") paxField.hidden = e.target.value !== "yes";
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    errorEl.textContent = "";
+    const data = Object.fromEntries(new FormData(form));
+    data.show_message = document.getElementById("show_message").checked;
+    if (inviteCode) data.invite = inviteCode;
+    if (!data.attending) return (errorEl.textContent = "Please tell us if you're coming.");
+    if (!data.side) return (errorEl.textContent = "Please pick whose side you're on.");
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    try {
+      const res = await fetch("api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "Something went wrong.");
+
+      if (inviteCode) loadInvite().then(inv => inv.ok && showInvite(inv));
+      const yes = data.attending === "yes";
+      const n = Number(data.pax);
+      document.getElementById("done-title").textContent = yes ? "See you there" : "We'll miss you";
+      document.getElementById("done-ms").textContent = yes ? "جومڤا دسان" : "تريما كاسيه اتس دعا اندا";
+      document.getElementById("done-text").textContent =
+        (out.updated ? "Your RSVP has been updated. " : "Thank you for letting us know. ") +
+        (yes ? `We've saved ${n} seat${n > 1 ? "s" : ""} for you.` : "");
+      form.hidden = true;
+      document.getElementById("done").hidden = false;
+      if (window.refreshWishes) refreshWishes(data.message.trim() && data.show_message ? { name: data.name.trim(), message: data.message.trim() } : null);
+      if (window.gsap) gsap.from("#done > *", { opacity: 0, y: 18, stagger: .12, duration: .8, ease: "power3.out" });
+    } catch (err) {
+      errorEl.textContent = err.message === "Failed to fetch" ? "Network error. Please try again." : err.message;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send RSVP";
+    }
+  });
+
+  document.getElementById("again").addEventListener("click", () => {
+    document.getElementById("done").hidden = true;
+    form.hidden = false;
+  });
+</script>
+
+<!-- ================= wishes drifting up like charred paper ================= -->
+<script>
+  (function () {
+    const box = document.getElementById("papers");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) box.classList.add("still");
+    let pool = [], queue = [], live = [], running = false, last = 0, nextSpawn = 0, lanes = [];
+    const RISE = 26;                                                   // seconds to cross the section
+    const maxLive = () => (innerWidth < 600 ? 3 : 5);
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const clip = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+
+    // ragged, burnt outline: jittered points all the way round, with the odd deeper bite
+    const burnt = () => {
+      const pts = [], j = () => (Math.random() < .12 ? rnd(4, 8) : rnd(0, 3.2));
+      for (let x = 0; x < 100; x += rnd(5, 10)) pts.push(`${x.toFixed(1)}% ${j().toFixed(1)}%`);
+      for (let y = 0; y < 100; y += rnd(5, 10)) pts.push(`${(100 - j()).toFixed(1)}% ${y.toFixed(1)}%`);
+      for (let x = 100; x > 0; x -= rnd(5, 10)) pts.push(`${x.toFixed(1)}% ${(100 - j()).toFixed(1)}%`);
+      for (let y = 100; y > 0; y -= rnd(5, 10)) pts.push(`${j().toFixed(1)}% ${y.toFixed(1)}%`);
+      return `polygon(${pts.join(",")})`;
+    };
+
+    const make = (w) => {
+      const wrap = document.createElement("div"), paper = document.createElement("div");
+      const msg = document.createElement("p"), who = document.createElement("div");
+      wrap.className = "paper-wrap"; paper.className = "paper"; msg.className = "msg"; who.className = "who";
+      msg.textContent = clip(w.message, 220); who.textContent = clip(w.name, 40);
+      paper.style.clipPath = burnt();
+      paper.style.setProperty("--bx", rnd(10, 90) + "%"); paper.style.setProperty("--by", (Math.random() < .5 ? rnd(4, 18) : rnd(82, 96)) + "%");
+      paper.append(msg, who); wrap.append(paper);
+      for (let i = 0; i < 3; i++) {                                    // embers lifting off the scorched edge
+        const sp = document.createElement("span");
+        sp.className = "spark";
+        sp.style.left = rnd(8, 92) + "%"; sp.style.top = (Math.random() < .5 ? rnd(0, 10) : rnd(85, 98)) + "%";
+        sp.style.setProperty("--sx", rnd(-18, 18) + "px"); sp.style.setProperty("--d", rnd(1.8, 3.2) + "s"); sp.style.setProperty("--delay", rnd(0, 3) + "s");
+        wrap.append(sp);
+      }
+      return wrap;
+    };
+
+    const next = () => { if (!queue.length) queue = shuffle(pool.slice()); return queue.pop(); };
+
+    const spawn = (progress = 0, w = next()) => {
+      if (!w) return;
+      const el = make(w);
+      box.append(el);
+      const W = box.clientWidth, H = box.clientHeight, pw = el.offsetWidth, ph = el.offsetHeight;
+      const n = W > pw * 1.25 ? Math.max(2, Math.floor(W / (pw * 1.05))) : 1;   // lanes so papers don't stack on each other
+      let lane = Math.random() * n | 0;
+      for (let k = 0; k < n && lanes.includes(lane); k++) lane = (lane + 1) % n;
+      lanes.push(lane); if (lanes.length > Math.min(2, n - 1)) lanes.shift();
+      // keep the whole paper inside the box: room for its sway, tilt and glow on both sides
+      const narrow = n < 3, sway = narrow ? rnd(5, 12) : rnd(10, 26), rot0 = narrow ? rnd(-4, 4) : rnd(-9, 9);
+      const m = sway + Math.sin((Math.abs(rot0) + 5) * Math.PI / 180) * ph / 2 + 12;
+      const free = Math.max(0, W - pw - 2 * m);
+      const x = m > (W - pw) / 2 ? (W - pw) / 2 : m + (n === 1 ? free / 2 : lane * (free / (n - 1)));
+      const item = { el, x, H, ph, dist: H + ph + 30, t: progress * RISE, rot0, sway, phase: rnd(0, 6), held: false };
+      el.addEventListener("click", () => { item.held = !item.held; el.classList.toggle("held", item.held); });
+      live.push(item);
+      place(item);
+    };
+
+    const place = (it) => {
+      const y = it.H + 10 - (it.t / RISE) * it.dist;
+      const x = it.x + Math.sin(it.t * .45 + it.phase) * it.sway;
+      const r = it.rot0 + Math.sin(it.t * .35 + it.phase) * 5;
+      it.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg)`;
+      return y < -it.ph - 20;
+    };
+
+    const tick = (now) => {
+      if (!running) return;
+      const dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
+      live = live.filter((it) => { if (!it.held) it.t += dt; const gone = place(it); if (gone) it.el.remove(); return !gone; });
+      nextSpawn -= dt;
+      if (nextSpawn <= 0 && live.length < maxLive()) { spawn(); nextSpawn = RISE / maxLive(); }
+      requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      box.textContent = ""; live = []; queue = [];
+      if (still) { pool.slice(0, 12).forEach((w) => box.append(make(w))); return; }
+      const n = Math.min(maxLive(), pool.length);
+      for (let i = 0; i < n; i++) spawn(.12 + i / n * .8);             // pre-fill so the sky isn't empty
+      nextSpawn = RISE / maxLive();
+    };
+
+    // only animate while the section is on screen
+    new IntersectionObserver(([e]) => {
+      const was = running; running = e.isIntersecting && !still;
+      if (running && !was) { last = 0; requestAnimationFrame(tick); }
+    }).observe(box);
+
+    const load = () => fetch("api/wishes").then((r) => r.json()).then((d) => {
+      pool = d.wishes.length ? d.wishes : [{ name: "Siti Sarah & Rusyaidi", message: "Leave your doa in the RSVP above and it will drift up here. Tinggalkan doa anda, ia akan terbang ke sini." }];
+    });
+    load().then(start).catch(() => {});
+
+    // called after a guest sends their RSVP: reload, then float their wish next
+    window.refreshWishes = (mine) => load().then(() => {
+      if (!mine) return;
+      if (still) return start();
+      spawn(0, mine);
+    });
+  })();
+</script>
+
+<script>
+  (() => {
+    const overlay = document.getElementById("entry-overlay");
+    const enterButton = document.getElementById("enter-button");
+    const musicButton = document.getElementById("music");
+
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.loop = false;
+    audio.volume = 0.75;
+    audio.src = "./Seruling_Bagaikan_Sakti_arranged_v3.mp3";
+
+    const sync = () => {
+      const on = !audio.paused;
+      musicButton.classList.toggle("playing", on);
+      musicButton.setAttribute("aria-label", on ? "Pause music" : "Play music");
+    };
+    audio.addEventListener("play", sync);
+    audio.addEventListener("pause", sync);
+    audio.addEventListener("ended", sync);
+    const play = () => audio.play().catch((error) => {
+      sync();
+      console.warn("Invitation audio could not be played. Make sure Seruling_Bagaikan_Sakti_arranged_v3.mp3 is beside index.html.", error);
+    });
+    musicButton.addEventListener("click", () => (audio.paused ? play() : audio.pause()));
+
+    // pause while the tab is in the background, resume when the guest comes back
+    let resume = false;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { resume = !audio.paused; audio.pause(); }
+      else if (resume) play();
+    });
+
+    enterButton.addEventListener("click", () => {
+      enterButton.disabled = true;
+      play();
+      overlay.classList.add("hidden");
+      document.body.classList.remove("entry-active");
+      musicButton.hidden = false;
+      scrollTo(0, 0);
+      if (window.heroIntro) window.heroIntro.play(0);
+    });
+  })();
+</script>
+
+<!-- ================= GSAP: arch draws itself, names rise, sections reveal ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script>
+  if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+    gsap.ticker.lagSmoothing(0);   // on slow phones skip frames rather than slow the intro down
+    document.documentElement.classList.remove("intro");
+    const hide = "inset(-30% 110% -30% -30%)", show = "inset(-30% -30% -30% -30%)";
+    // held until the cover is opened, so guests actually see it
+    window.heroIntro = gsap.timeline({ paused: document.body.classList.contains("entry-active"), defaults: { ease: "power3.out" } })
+      .from(".bismillah", { opacity: 0, duration: 1.2 })
+      .from(".walimah-jawi", { opacity: 0, y: 24, filter: "blur(10px)", duration: 1.6 }, "-=.8")
+      .from(".eyebrow", { opacity: 0, letterSpacing: "1.2em", duration: 1.6 }, "-=1.2")
+      .from(".arch .draw", { drawSVG: "50% 50%", duration: 2.4, ease: "power2.inOut", stagger: .12 }, "-=1.1")
+      .from(".arch .beads", { opacity: 0, duration: 1.2 }, "-=1.2")
+      .from(".arch .finial", { opacity: 0, scale: 0, transformOrigin: "50% 100%", duration: 1, ease: "back.out(2)" }, "-=1.4")
+      .fromTo(".names .script", { clipPath: hide }, { clipPath: show, duration: 1.6, ease: "power2.inOut", stagger: .5 }, "-=1.6")
+      .from(".names .name-jawi, .names .amp", { opacity: 0, y: 10, duration: 1, stagger: .2 }, "-=1.2")
+      .from(".roses", { opacity: 0, scale: .4, transformOrigin: "50% 90%", duration: 1.3, ease: "back.out(1.6)", stagger: .15 }, "-=1.2")
+      .from(".when, .date-jawi, .venue, .cue", { opacity: 0, y: 18, stagger: .12, duration: 1 }, "-=.9");
+
+    gsap.utils.toArray(".reveal").forEach(el => {
+      gsap.from(el, { opacity: 0, y: 50, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+    });
+    gsap.from(".card .medallion", { opacity: 0, scale: .5, rotate: -20, duration: 1.4, ease: "back.out(1.7)", scrollTrigger: { trigger: ".card", start: "top 85%" } });
+  }
+</script>
+
+<!-- ================= Three.js: Gunung Ledang woven in gold thread ================= -->
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+</script>
+<script type="module">
+  import * as THREE from "three";
+  import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+  import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+  import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+  import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+  import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+  const GOLD = new THREE.Color("#ffc94a");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function init() {
+    const canvas = document.getElementById("bg");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+    const small = innerWidth < 700;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+    renderer.setClearColor("#050504");
+    const pr = { value: renderer.getPixelRatio() };   // shared by the point shaders
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(small ? 60 : 48, 1, .1, 120);
+    const base = { y: 1.5, look: 1.6 };
+    camera.position.set(0, base.y, 10);
+
+    const time = { value: 0 };
+    const dim = { value: 1 };
+
+    // ---- sky: dark nebula with drifting golden haze ----
+    const sky = new THREE.Mesh(
+      new THREE.PlaneGeometry(300, 160),
+      new THREE.ShaderMaterial({
+        depthWrite: false,
+        uniforms: { uTime: time },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          varying vec2 vUv; uniform float uTime;
+          float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+            return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+          float fbm(vec2 p){ float v = 0.0, a = .5; for (int i = 0; i < 5; i++){ v += a*n(p); p *= 2.03; a *= .5; } return v; }
+          void main(){
+            vec2 uv = vUv;
+            vec3 col = mix(vec3(.018,.018,.014), vec3(.035,.034,.022), smoothstep(.2, .9, uv.y));
+            float neb = fbm(uv*vec2(7.0, 4.0) + vec2(uTime*.012, uTime*.004));
+            float neb2 = fbm(uv*vec2(14.0, 9.0) - vec2(uTime*.02, 0.0));
+            col += vec3(1.0, .74, .25) * pow(neb*neb2, 2.2) * .22 * smoothstep(.3, .75, uv.y);
+            col += vec3(.06, .12, .09) * fbm(uv*3.0 + uTime*.005) * .35;   // faint jungle-green breath
+            gl_FragColor = vec4(pow(col, vec3(2.2)), 1.0);
+          }`
+      })
+    );
+    sky.position.set(0, 12, -60);
+    scene.add(sky);
+
+    // ---- moon inside a turning songket bunga bintang halo (behind every range) ----
+    const MOON_Z = -46;
+    const moonGroup = new THREE.Group();
+    moonGroup.position.set(0, small ? 6.4 : 5.9, -20);
+    moonGroup.scale.setScalar(.62);
+    scene.add(moonGroup);
+    moonGroup.add(new THREE.Mesh(new THREE.CircleGeometry(1.05, 64), new THREE.MeshBasicMaterial({ color: "#fff2c4" })));
+    const glowTex = (() => {
+      const c = document.createElement("canvas"); c.width = c.height = 256;
+      const g = c.getContext("2d"), grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      grd.addColorStop(0, "rgba(255,214,110,.32)"); grd.addColorStop(.35, "rgba(255,190,70,.07)"); grd.addColorStop(1, "rgba(255,190,70,0)");
+      g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glow.scale.set(7, 7, 1);
+    moonGroup.add(glow);
+
+    const halo = (() => {
+      const p = [];
+      const seg = (a, b) => p.push(a[0], a[1], 0, b[0], b[1], 0);
+      const pol = (r, t) => [r * Math.cos(t), r * Math.sin(t)];
+      const circle = (r, n, dotted) => { for (let i = 0; i < n; i++) if (!dotted || i % 2 === 0) seg(pol(r, i / n * Math.PI * 2), pol(r, (i + 1) / n * Math.PI * 2)); };
+      circle(1.45, 96); circle(1.6, 140, true); circle(3.35, 160); circle(3.5, 200, true);
+      for (const off of [0, Math.PI / 4]) for (let k = 0; k < 4; k++) {               // 8-point star (two squares)
+        seg(pol(2.55, off + k * Math.PI / 2 + Math.PI / 4), pol(2.55, off + (k + 1) * Math.PI / 2 + Math.PI / 4));
+      }
+      for (let k = 0; k < 16; k++) {                                                    // 16 petals
+        const a = k / 16 * Math.PI * 2, r1 = 1.75, r2 = 3.2, w = k % 2 ? .1 : .15, rr = k % 2 ? 2.7 : r2;
+        const b = pol(r1, a), e = pol(rr, a);
+        for (const s of [-1, 1]) {                                                       // quadratic curve each side
+          const c = pol((r1 + rr) / 2, a + s * w);
+          let prev = b;
+          for (let i = 1; i <= 12; i++) {
+            const t = i / 12, mt = 1 - t;
+            const pt = [mt * mt * b[0] + 2 * mt * t * c[0] + t * t * e[0], mt * mt * b[1] + 2 * mt * t * c[1] + t * t * e[1]];
+            seg(prev, pt); prev = pt;
+          }
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+      return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: .42, blending: THREE.AdditiveBlending, depthWrite: false }));
+    })();
+    moonGroup.add(halo);
+
+    const pointMat = (frag) => new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: time, uDim: dim, uColor: { value: GOLD }, uPR: pr },
+      vertexShader: frag.vertex, fragmentShader: `
+        uniform vec3 uColor; uniform float uDim; varying float vA;
+        void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .05, d);
+          gl_FragColor = vec4(mix(uColor, vec3(1.0, .97, .85), a * .5), a * vA * uDim); }`
+    });
+
+    // ---- Gunung Ledang: layered moonlit ranges, kabus pooling in the valleys ----
+    const hash = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+    const vnoise = (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash(i) * (1 - u) + hash(i + 1) * u; };
+    const fbm = (x, o = 5) => { let v = 0, a = .5; for (let k = 0; k < o; k++) { v += a * vnoise(x); x *= 2.03; a *= .5; } return v; };
+    const PEAK = small ? -9 : -13;                       // Ledang sits left of the gerbang
+    const ridgeMat = (base, fog, fogAmt, rimAmt, rimK) => new THREE.ShaderMaterial({
+      uniforms: { uBase: { value: new THREE.Color(base) }, uFog: { value: new THREE.Color(fog) }, uFogAmt: { value: fogAmt },
+                  uRim: { value: new THREE.Color("#ffc65a") }, uRimAmt: { value: rimAmt }, uRimK: { value: rimK }, uTime: time, uDim: dim },
+      vertexShader: `attribute float aDist; varying float vD; varying float vX;
+        void main(){ vD = aDist; vX = position.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform vec3 uBase, uFog, uRim; uniform float uFogAmt, uRimAmt, uRimK, uTime, uDim; varying float vD; varying float vX;
+        void main(){
+          vec3 c = mix(uBase, uFog, uFogAmt * (1.0 - exp(-vD * .35)));                 // mist thickens down the slope
+          float moonlit = .55 + .45 * sin(vX * .23 + 1.7) * sin(vX * .11 - uTime * .05);   // light catching some ridges more
+          c += uRim * exp(-vD * uRimK) * uRimAmt * moonlit * uDim;                     // gold edge where the moon hits
+          gl_FragColor = vec4(c, 1.0);
+        }`,
+    });
+    const range = (z, ridge, mat) => {
+      const seg = 360, x0 = -70, x1 = 70, bottom = -14, pos = [], dist = [], idx = [];
+      for (let i = 0; i <= seg; i++) {
+        const x = x0 + (x1 - x0) * i / seg, y = ridge(x);
+        pos.push(x, bottom, z, x, y, z); dist.push(y - bottom, 0);
+      }
+      for (let i = 0; i < seg; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute("aDist", new THREE.Float32BufferAttribute(dist, 1));
+      g.setIndex(idx);
+      scene.add(new THREE.Mesh(g, mat));
+    };
+    const ledang = (x) => (small ? 7.5 : 10.5) * Math.exp(-((x - PEAK) ** 2) / (2 * 8.5 ** 2)) * (.92 + .16 * fbm(x * .3 + 4, 3));
+    range(-34, (x) => -1.2 + 3.4 * fbm(x * .05 + 2) + ledang(x) + .35 * fbm(x * .9, 3),
+      ridgeMat("#121410", "#24221b", .6, .5, 6));
+    range(-23, (x) => -2.6 + 3 * fbm(x * .085 + 7) + 2.6 * Math.exp(-((x - 14) ** 2) / 60) + .3 * fbm(x * 1.4, 3),
+      ridgeMat("#0b0c0a", "#1a1914", .55, .28, 7));
+
+    // ---- mist: soft noise sheets drifting in the valleys between the ranges ----
+    const mistMat = (seed, op) => new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: time, uSeed: { value: seed }, uOp: { value: op }, uDim: dim },
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `
+        varying vec2 vUv; uniform float uTime, uSeed, uOp, uDim;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+          return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+        float fbm(vec2 p){ float v = 0.0, a = .5; for (int i = 0; i < 5; i++){ v += a*n(p); p *= 2.0; a *= .5; } return v; }
+        void main(){
+          float f = fbm(vUv * vec2(6.0, 2.0) + vec2(uTime * .02 + uSeed, uSeed));
+          float edge = smoothstep(0.0, .35, vUv.y) * smoothstep(1.0, .45, vUv.y) * smoothstep(0.0, .12, vUv.x) * smoothstep(1.0, .88, vUv.x);
+          gl_FragColor = vec4(vec3(1.0, .86, .6), smoothstep(.35, .9, f) * edge * uOp * uDim);
+        }`
+    });
+    [[-29, 0.4, 70, 7, .045, 1.3], [-19.5, -.6, 60, 4, .05, 7.1], [-16.5, -1.2, 56, 3.4, .045, 5.2], [-9, -1.8, 40, 3.6, .035, 3.7]].forEach(([z, y, w, h, op, seed]) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mistMat(seed, op));
+      m.position.set(0, y, z);
+      scene.add(m);
+    });
+
+    // ---- the kampung: a whole village of rumah on stilts and pokok kelapa across the valley terraces ----
+    // Everything is merged into a handful of meshes (one draw call each) so phones stay smooth.
+    let seed = 20270711;
+    const sr = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const P = (pts) => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+    const inkGeos = [], frondGeos = [], winGeos = [];
+    const segs = [], frondSegs = [], frondSegPivot = [], frondSegPhase = [], lightPos = [], lightPh = [];
+    const pushSeg = (arr, ax, ay, bx, by, s, ox, oy, oz) => arr.push(ox + ax * s, oy + ay * s, oz, ox + bx * s, oy + by * s, oz);
+    const outlineSegs = (shape, s, ox, oy, oz, arr = segs, onEach) => {
+      const pts = shape.getPoints();
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        pushSeg(arr, a.x, a.y, b.x, b.y, s, ox, oy, oz);
+        if (onEach) onEach();
+      }
+    };
+    const placed = (geo, s, ox, oy, oz) => { geo.scale(s, s, 1); geo.translate(ox, oy, oz); return geo; };
+
+    // rumah Melayu seen side-on: a long attap roof over the rumah ibu, the anjung's gable (tebar layar) turned to the path
+    const C = (draw) => { const sh = new THREE.Shape(); draw(sh); return sh; };
+    const RUMAH = [
+      P([[-2.05, 1.05], [1.4, 1.05], [1.4, 2.2], [-2.05, 2.2]]),                                               // rumah ibu
+      C((r) => { r.moveTo(-2.75, 2.0); r.quadraticCurveTo(-2.15, 2.2, -1.85, 3.75); r.lineTo(1.05, 3.75);
+                 r.quadraticCurveTo(1.35, 2.2, 1.95, 2.0); r.lineTo(1.7, 2.12); r.lineTo(-2.5, 2.12); }),       // attap roof, eaves flicked up
+      P([[1.2, .95], [2.75, .95], [2.75, 1.95], [1.2, 1.95]]),                                                  // anjung
+      C((r) => { r.moveTo(.82, 1.76); r.quadraticCurveTo(1.62, 2.25, 1.98, 3.18); r.lineTo(2.02, 3.18);
+                 r.quadraticCurveTo(2.38, 2.25, 3.18, 1.76); r.lineTo(2.0, 1.9); }),                             // anjung gable roof
+      P([[-1.98, 3.6], [-1.74, 4.08], [-1.66, 4.03], [-1.86, 3.6]]), P([[.92, 3.6], [1.16, 4.08], [1.24, 4.03], [1.04, 3.6]]),   // tunjuk langit
+      P([[-2.15, .98], [2.85, .98], [2.85, 1.07], [-2.15, 1.07]]),                                             // rasuk (floor beam)
+    ];
+    const TIANG = [-1.95, -1.1, -.25, .6, 1.3, 2.0, 2.7].map((tx) => P([[tx - .055, 0], [tx + .055, 0], [tx + .055, 1.0], [tx - .055, 1.0]]));
+    const TANGGA = P([[2.72, .97], [2.9, .97], [3.5, -.02], [3.32, -.02]]);
+    const rimSegs = [], warmSegs = [], glowPos = [], glowPh = [];
+    const xL = (y) => -2.6 + (y - 2.05) / 1.7 * .75, xR = (y) => 1.85 - (y - 2.05) / 1.7 * .8;
+    const rumah = (ox, oy, oz, s, lit) => {
+      const flip = sr() < .5 ? -1 : 1;                                     // mirror some houses so the village isn't a copy-paste
+      const L = (arr, ax, ay, bx, by, dz = .003) => pushSeg(arr, ax * flip, ay, bx * flip, by, s, ox, oy, oz + dz);
+      const g = placed(new THREE.ShapeGeometry([...RUMAH, ...TIANG, TANGGA]), s, ox, oy, oz);
+      if (flip < 0) { g.translate(-ox, 0, 0); g.scale(-1, 1, 1); g.translate(ox, 0, 0); }
+      inkGeos.push(g);
+      L(rimSegs, -1.85, 3.75, 1.05, 3.75);                                 // moonlight along the ridge
+      L(rimSegs, 1.98, 3.18, .82, 1.76); L(rimSegs, 2.02, 3.18, 3.18, 1.76);
+      for (let y = 2.35; y < 3.7; y += .27) L(segs, xL(y), y, xR(y), y);   // courses of attap
+      for (let x = -1.95; x < 1.4; x += .2) L(segs, x, 1.1, x, 2.08);      // dinding papan
+      const lights = lit > 0 && sr() < .8;
+      if (lights) {
+        for (let x = 1.6; x <= 2.45; x += .14) L(warmSegs, x, 1.98, x, 2.95 - Math.abs(x - 2.0) * 1.12);   // lamplight through the carved tebar layar
+        for (const [wx, wy, ww, wh] of [[-1.5, 1.62, .36, .6], [-.7, 1.62, .36, .6], [.1, 1.62, .36, .6], [.85, 1.62, .36, .6], [1.98, 1.45, .4, .5]]) {
+          if (sr() < .3) continue;                                         // not every shutter is open
+          const w = placed(new THREE.PlaneGeometry(ww, wh), s, ox + wx * s * flip, oy + wy * s, oz + .006);
+          const ph = sr();
+          w.setAttribute("aPhase", new THREE.Float32BufferAttribute([ph, ph, ph, ph], 1));
+          w.setAttribute("aLit", new THREE.Float32BufferAttribute([lit, lit, lit, lit], 1));
+          w.deleteAttribute("normal"); w.deleteAttribute("uv");
+          winGeos.push(w);
+          glowPos.push(ox + wx * s * flip, oy + wy * s, oz + .02); glowPh.push(ph);
+        }
+        if (sr() < .7) { lightPos.push(ox + 3.4 * s * flip, oy + .8 * s, oz + .05); lightPh.push(sr()); }   // pelita at the tangga
+      }
+    };
+
+    const kelapa = (ox, oy, oz, h, lean, s) => {
+      const bez = (t) => [lean * .5 * t * (1 - t) + lean * t * t, h * 1.24 * t * (1 - t) + h * t * t];
+      const L = [], R = [];
+      for (let i = 0; i <= 14; i++) {
+        const t = i / 14, [cx, cy] = bez(t), [nx, ny] = bez(Math.min(1, t + .01)), w = .19 - .09 * t;
+        const dx = nx - cx, dy = ny - cy, len = Math.hypot(dx, dy) || 1;
+        L.push([cx - dy / len * w, cy + dx / len * w]); R.unshift([cx + dy / len * w, cy - dx / len * w]);
+      }
+      const trunk = P([...L, ...R]);
+      inkGeos.push(placed(new THREE.ShapeGeometry(trunk), s, ox, oy, oz));
+      outlineSegs(trunk, s, ox, oy, oz + .002);
+      const [tx, ty] = bez(1), px = ox + tx * s, py = oy + ty * s, phase = sr() * 6;
+      const fronds = [];
+      for (let f = 0; f < 8; f++) {
+        const a = -Math.PI * .08 + (f / 7) * Math.PI * 1.16, len = 1.5 + sr() * .6, up = [], dn = [];
+        for (let i = 0; i <= 12; i++) {
+          const t = i / 12, droop = t * t * len * .7;
+          const fx = tx + Math.cos(a) * t * len, fy = ty + Math.sin(a) * t * len * .55 - droop;
+          const w = (.28 * Math.sin(Math.PI * t) + .02) * (i % 2 ? .45 : 1);
+          up.push([fx - Math.sin(a) * w, fy + Math.cos(a) * w * .6]);
+          dn.unshift([fx + Math.sin(a) * w * .5, fy - w]);
+        }
+        fronds.push(P([...up, ...dn]));
+      }
+      const fg = placed(new THREE.ShapeGeometry(fronds), s, ox, oy, oz + .01);
+      const n = fg.attributes.position.count;
+      fg.setAttribute("aPivot", new THREE.Float32BufferAttribute(new Array(n).fill(0).flatMap(() => [px, py, oz]), 3));
+      fg.setAttribute("aPhase", new THREE.Float32BufferAttribute(new Array(n).fill(phase), 1));
+      fg.deleteAttribute("normal"); fg.deleteAttribute("uv");
+      frondGeos.push(fg);
+      fronds.forEach((sh) => outlineSegs(sh, s, ox, oy, oz + .012, frondSegs, () => {
+        frondSegPivot.push(px, py, oz, px, py, oz); frondSegPhase.push(phase, phase);
+      }));
+    };
+
+    // three terraces of kampung receding into the kabus, below Gunung Ledang
+    const rows = [[-15.5, -1.35, .4], [-18.2, -.95, .34], [-21, -.55, .29]];
+    rows.forEach(([z, y, s], r) => {
+      range(z - .45, (x) => y - .05 + .22 * fbm(x * .25 + r * 9) + .08 * fbm(x * 2 + r, 3), ridgeMat("#060706", "#14130f", .5, .12, 9));
+      const halfW = (10 - z) * (small ? .34 : .9);
+      const slots = Math.round((small ? 7 : 13) + r * (small ? 2 : 3));
+      for (let i = 0; i < slots; i++) {
+        const x = -halfW + (i + .5) * (2 * halfW / slots) + (sr() - .5) * (halfW / slots);
+        const clear = (small ? 2.7 : 3.7) + r * .45;                       // keep the middle clear behind the names
+        const behindNames = (px) => Math.abs(px) < clear;
+        if (sr() < .62 && !behindNames(x)) rumah(x, y, z, s * (.85 + sr() * .3), 1);
+        const palms = 1 + (sr() < .5 ? 1 : 0);
+        for (let k = 0; k < palms; k++) {
+          const kx = x + (sr() - .5) * 2.2 * s * 3;
+          if (behindNames(kx)) continue;
+          kelapa(kx, y - .05, z + .05 + sr() * .2, 3.6 + sr() * 1.6, (sr() - .5) * 1.8, s * (.8 + sr() * .3));
+        }
+      }
+    });
+
+    const hazeVS = `varying float vZ; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vZ = -mv.z; gl_Position = projectionMatrix * mv; }`;
+    const ink = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: hazeVS,
+      fragmentShader: `varying float vZ; void main(){ gl_FragColor = vec4(mix(vec3(.0011, .001, .0008), vec3(.0105, .0095, .007), smoothstep(14.0, 34.0, vZ)), 1.0); }` });
+    scene.add(new THREE.Mesh(mergeGeometries(inkGeos), ink));
+    const segGeo = new THREE.BufferGeometry();
+    segGeo.setAttribute("position", new THREE.Float32BufferAttribute(segs, 3));
+    scene.add(new THREE.LineSegments(segGeo, new THREE.LineBasicMaterial({ color: "#e9d3a0", transparent: true, opacity: .045, blending: THREE.AdditiveBlending, depthWrite: false })));
+    const lines = (arr, color, opacity) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3));
+      scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false })));
+    };
+    lines(rimSegs, "#f3dfae", .16);
+    lines(warmSegs, "#ff9a40", .32);
+
+    // palm crowns sway in the night breeze (rotated on the GPU around each crown's own pivot)
+    const swayVS = `
+      attribute vec3 aPivot; attribute float aPhase; uniform float uTime; varying float vZ;
+      void main(){
+        vec3 p = position - aPivot;
+        float a = sin(uTime * .55 + aPhase) * .06 + sin(uTime * 1.3 + aPhase) * .018;
+        p.xy = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xy;
+        vec4 mv = modelViewMatrix * vec4(p + aPivot, 1.0);
+        vZ = -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }`;
+    scene.add(new THREE.Mesh(mergeGeometries(frondGeos), new THREE.ShaderMaterial({
+      uniforms: { uTime: time }, vertexShader: swayVS, fragmentShader: `varying float vZ; void main(){ gl_FragColor = vec4(mix(vec3(.0011, .001, .0008), vec3(.0105, .0095, .007), smoothstep(14.0, 34.0, vZ)), 1.0); }`,
+    })));
+    const fsGeo = new THREE.BufferGeometry();
+    fsGeo.setAttribute("position", new THREE.Float32BufferAttribute(frondSegs, 3));
+    fsGeo.setAttribute("aPivot", new THREE.Float32BufferAttribute(frondSegPivot, 3));
+    fsGeo.setAttribute("aPhase", new THREE.Float32BufferAttribute(frondSegPhase, 1));
+    scene.add(new THREE.LineSegments(fsGeo, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTime: time, uDim: dim }, vertexShader: swayVS,
+      fragmentShader: `uniform float uDim; void main(){ gl_FragColor = vec4(.95, .85, .62, .035 * uDim); }`,
+    })));
+
+    // warm window light, each house flickering on its own
+    if (winGeos.length) scene.add(new THREE.Mesh(mergeGeometries(winGeos), new THREE.ShaderMaterial({
+      uniforms: { uTime: time },
+      vertexShader: `attribute float aPhase; attribute float aLit; varying float vPh; varying float vLit;
+        void main(){ vPh = aPhase; vLit = aLit; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform float uTime; varying float vPh; varying float vLit;
+        void main(){ float f = .62 + .14 * sin(uTime * 2.1 + vPh * 40.0) * sin(uTime * 3.4 + vPh * 17.0);
+          gl_FragColor = vec4(vec3(1.0, .52, .13) * f * vLit, 1.0); }`,
+    })));
+
+    const gGeo = new THREE.BufferGeometry();
+    gGeo.setAttribute("position", new THREE.Float32BufferAttribute(glowPos, 3));
+    gGeo.setAttribute("aRand", new THREE.Float32BufferAttribute(glowPh, 1));
+    const gMat = pointMat({ vertex: `
+      attribute float aRand; uniform float uTime, uPR; varying float vA;
+      void main(){
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        vA = .2 + .05 * sin(uTime * 2.1 + aRand * 40.0);
+        gl_PointSize = 16.0 * uPR * 12.0 / -mv.z;
+      }` });
+    gMat.uniforms.uColor = { value: new THREE.Color("#ff8a2a") };
+    scene.add(new THREE.Points(gGeo, gMat));
+
+    // pelita: little flickering flames dotted through the village
+    const lGeo = new THREE.BufferGeometry();
+    lGeo.setAttribute("position", new THREE.Float32BufferAttribute(lightPos, 3));
+    lGeo.setAttribute("aRand", new THREE.Float32BufferAttribute(lightPh, 1));
+    const lMat = pointMat({ vertex: `
+      attribute float aRand; uniform float uTime, uPR; varying float vA;
+      void main(){
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        vA = .8 + .2 * sin(uTime * 9.0 + aRand * 50.0) * sin(uTime * 5.3 + aRand * 20.0);
+        gl_PointSize = 3.2 * uPR * 12.0 / -mv.z * vA;
+      }` });
+    lMat.uniforms.uColor = { value: new THREE.Color("#ff9f3a") };
+    scene.add(new THREE.Points(lGeo, lMat));
+
+    // kunang-kunang: yellow-green fireflies drifting over the village
+    const kN = small ? 80 : 160, kPos = [], kR = [];
+    for (let i = 0; i < kN; i++) { kPos.push((Math.random() - .5) * (small ? 14 : 36), -1.8 + Math.random() * 3.4, -21 + Math.random() * 9); kR.push(Math.random()); }
+    const kGeo = new THREE.BufferGeometry();
+    kGeo.setAttribute("position", new THREE.Float32BufferAttribute(kPos, 3));
+    kGeo.setAttribute("aRand", new THREE.Float32BufferAttribute(kR, 1));
+    const kMat = pointMat({ vertex: `
+      attribute float aRand; uniform float uTime, uPR; varying float vA;
+      void main(){
+        vec3 p = position;
+        p.x += sin(uTime * (.3 + aRand * .4) + aRand * 40.0) * .5;
+        p.y += sin(uTime * (.25 + aRand * .3) + aRand * 17.0) * .3;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        vA = pow(max(0.0, sin(uTime * (.8 + aRand * 1.6) + aRand * 60.0)), 6.0) * 1.3;
+        gl_PointSize = (2.0 + aRand * 1.5) * uPR * 12.0 / -mv.z;
+      }` });
+    kMat.uniforms.uColor = { value: new THREE.Color("#d8f56a") };
+    scene.add(new THREE.Points(kGeo, kMat));
+
+    // ---- Selat Melaka: a moonlit strait below the kampung, jong and lancang drifting past ----
+    const SEA_Y = -2.2;
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(240, 60), new THREE.ShaderMaterial({
+      uniforms: { uTime: time, uDim: dim, uMoon: { value: moonGroup.position } },
+      vertexShader: `varying vec3 vW;
+        void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `
+        varying vec3 vW; uniform float uTime, uDim; uniform vec3 uMoon;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+          return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+        void main(){
+          float d = cameraPosition.z - vW.z;
+          float px = mix(cameraPosition.x, uMoon.x, d / (cameraPosition.z - uMoon.z));   // where the moon's path crosses this row
+          float w = .5 + d * .09, dx = vW.x - px;
+          float path = exp(-dx * dx / (2.0 * w * w));
+          vec2 q = vec2(vW.x * .45, vW.z * 2.6);                                         // ripples long across, thin in depth
+          float rip = n(q + vec2(uTime * .06, -uTime * .5)) * n(q * 1.7 + vec2(-uTime * .04, uTime * .3) + 3.1);
+          float far = smoothstep(.3, 1.2, fwidth(q.y));                                   // too fine to draw: average it out
+          float glint = smoothstep(.3, .6, rip) * (1.0 - far);
+          vec3 col = mix(vec3(.004, .0045, .004), vec3(.012, .011, .009), smoothstep(4.0, 26.0, d));   // haze toward the shore
+          col += vec3(1.0, .72, .28) * (glint * (path * .32 + .006) + far * path * .03) * uDim;
+          gl_FragColor = vec4(col, 1.0);
+        }`,
+    }));
+    sea.rotation.x = -Math.PI / 2;
+    sea.position.set(0, SEA_Y, 14);                       // spans from the first terrace (z -16) to behind the camera
+    scene.add(sea);
+
+    // jong & lancang: an upswept perahu hull, kurung at the stern, battened tanja sails of woven matting; bow points +x
+    const HULL = C((r) => { r.moveTo(-2.45, 1.38); r.quadraticCurveTo(-2.25, .3, -1.3, .05); r.lineTo(1.1, 0); r.quadraticCurveTo(2.35, .1, 2.98, 1.32);
+                            r.lineTo(2.8, 1.3); r.quadraticCurveTo(2.1, .74, 1.1, .7); r.lineTo(-1.4, .7); r.quadraticCurveTo(-2.05, .82, -2.28, 1.38); });
+    const KURUNG = C((r) => { r.moveTo(-2.05, .68); r.lineTo(-2.05, 1.1); r.quadraticCurveTo(-1.5, 1.42, -.9, 1.1); r.lineTo(-.9, .68); });
+    const BOWSPRIT = P([[2.55, 1.1], [3.75, 1.64], [3.77, 1.58], [2.58, 1.03]]);
+    const RIGS = { jong: [[-1.05, 3.0], [.2, 4.55], [1.55, 3.3]], lancang: [[.3, 3.9]] };
+    const sailMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uDim: dim },
+      vertexShader: `attribute float aV; varying float vV; varying vec2 vP; varying float vZ;
+        void main(){ vV = aV; vP = position.xy; vec4 mv = modelViewMatrix * vec4(position, 1.0); vZ = -mv.z; gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float uDim; varying float vV; varying vec2 vP; varying float vZ;
+        void main(){
+          vec3 c = vec3(.0035, .0028, .0018) + vec3(.012, .0085, .004) * smoothstep(.1, 1.0, vV) * uDim;   // matting lit through from the moon behind
+          float b = fract(vV * 6.0); c *= mix(.35, 1.0, smoothstep(.0, .05, min(b, 1.0 - b)));          // bamboo battens
+          c *= .85 + .15 * sin(vP.x * 38.0 + vP.y * 9.0) * sin(vP.y * 34.0 - vP.x * 7.0);               // weave
+          gl_FragColor = vec4(mix(c, vec3(.0105, .0095, .007), smoothstep(14.0, 34.0, vZ) * .8), 1.0);
+        }` });
+    const rigMat = new THREE.LineBasicMaterial({ color: "#d9c391", transparent: true, opacity: .09, blending: THREE.AdditiveBlending, depthWrite: false });
+    const rimMat = new THREE.LineBasicMaterial({ color: "#f3dfae", transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false });
+    const ships = [];
+    const ship = (type, z, s, speed, x0) => {
+      const geos = [], sails = [], rig = [], rim = [];
+      const add = (sh, dz) => geos.push(placed(new THREE.ShapeGeometry(sh), 1, 0, 0, dz));
+      const bow = [3.76, 1.62];
+      RIGS[type].forEach(([mx, mh], i) => {
+        const dz = i * .03;                                // each mast a hair closer, so sails overlap cleanly
+        add(P([[mx - .045, .6], [mx + .045, .6], [mx + .03, mh + .2], [mx - .03, mh + .2]]), dz);
+        add(C((r) => { r.moveTo(mx, mh + .2); r.quadraticCurveTo(mx + .45, mh + .38, mx + .85, mh + .22); r.quadraticCurveTo(mx + .45, mh + .46, mx, mh + .44); }), dz);   // panji
+        const A = [mx - 1.2, 1.3], B = [mx + .95, 1.0], Cc = [mx + 1.4, mh - .3], D = [mx - .6, mh + .12];
+        const sail = C((r) => { r.moveTo(...A); r.quadraticCurveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - .12, ...B);
+          r.quadraticCurveTo((B[0] + Cc[0]) / 2 + .22, (B[1] + Cc[1]) / 2, ...Cc); r.lineTo(...D);
+          r.quadraticCurveTo((D[0] + A[0]) / 2 + .16, (D[1] + A[1]) / 2, ...A); });
+        const sg = placed(new THREE.ShapeGeometry(sail, 6), 1, 0, 0, dz + .01);
+        const ux = Cc[0] - D[0], uy = Cc[1] - D[1], ul = Math.hypot(ux, uy), nx = -uy / ul, ny = ux / ul;   // battens run parallel to the yard
+        const h = (D[0] - A[0]) * nx + (D[1] - A[1]) * ny, pos = sg.attributes.position, v = [];
+        for (let k = 0; k < pos.count; k++) v.push(((pos.getX(k) - A[0]) * nx + (pos.getY(k) - A[1]) * ny) / h);
+        sg.setAttribute("aV", new THREE.Float32BufferAttribute(v, 1));
+        sg.deleteAttribute("normal"); sg.deleteAttribute("uv");
+        sails.push(sg);
+        pushSeg(rim, ...D, ...Cc, 1, 0, 0, dz + .015);                                   // yard catching the moon
+        pushSeg(rig, mx, mh + .15, ...bow, 1, 0, 0, dz);                                 // forestay
+        pushSeg(rig, mx, mh + .15, -2.4, 1.4, 1, 0, 0, dz);                              // backstay
+        pushSeg(rig, mx, mh - .2, ...Cc, 1, 0, 0, dz + .015);                            // halyard
+      });
+      add(HULL, .12); add(KURUNG, .11); add(BOWSPRIT, .12);
+      const gun = HULL.getPoints(8);                                                     // moonlight along the gunwale
+      for (let k = 0; k < gun.length - 1; k++) if (gun[k].y > .69 && gun[k + 1].y > .69) pushSeg(rim, gun[k].x, gun[k].y, gun[k + 1].x, gun[k + 1].y, 1, 0, 0, .125);
+      for (const y of [.28, .48]) pushSeg(rig, -1.55, y, 1.6, y, 1, 0, 0, .125);       // strakes
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(mergeGeometries(geos), ink));
+      g.add(new THREE.Mesh(mergeGeometries(sails), sailMat));
+      for (const [arr, m] of [[rig, rigMat], [rim, rimMat]]) {
+        const lg = new THREE.BufferGeometry();
+        lg.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3));
+        g.add(new THREE.LineSegments(lg, m));
+      }
+      const lamp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: "#ff9a3a", blending: THREE.AdditiveBlending, depthWrite: false }));
+      lamp.position.set(-1.5, 1.5, .2); lamp.scale.set(1.1, 1.1, 1);                   // pelita on the kurung
+      g.add(lamp);
+      const refl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: "#ff8a2a", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+      refl.center.set(.5, .92);                                                          // its reflection, stretched down the water
+      refl.scale.set(.5 * s, 2.6 * s, 1);
+      scene.add(refl);
+      const span = (10 - z) * (small ? .4 : .85) + 6 * s;
+      g.scale.set(Math.sign(speed) * s, s, s);
+      scene.add(g);
+      ships.push({ g, refl, z, s, speed, span, x0: x0 * span, ph: sr() * 6 });
+    };
+    (small
+      ? [["jong", -14, .5, .15, -.2], ["lancang", -11, .5, -.2, .5], ["jong", -7.5, .62, .12, -.75]]
+      : [["jong", -14.2, .55, .15, -.35], ["lancang", -12.5, .5, -.21, .3], ["jong", -9.5, .72, -.13, -.55], ["lancang", -7, .62, .19, .5]]
+    ).forEach((a) => ship(...a));
+    const updateShips = (t) => {
+      for (const sh of ships) {
+        const x = ((sh.x0 + sh.speed * t + sh.span) % (2 * sh.span) + 2 * sh.span) % (2 * sh.span) - sh.span;
+        sh.g.position.set(x, SEA_Y - .1 * sh.s + Math.sin(t * .8 + sh.ph) * .03 * sh.s, sh.z);
+        sh.g.rotation.z = Math.sin(t * .6 + sh.ph) * .025;
+        sh.refl.position.set(x - 1.5 * Math.sign(sh.speed) * sh.s, SEA_Y, sh.z + .4);
+        sh.refl.material.opacity = (.45 + .2 * Math.sin(t * 3.1 + sh.ph) * Math.sin(t * 4.7 + sh.ph * 2.0)) * dim.value;
+      }
+    };
+
+    // ---- jambatan emas & jambatan perak: light flowing up to the peak ----
+    const bridge = (pts, color, speed) => {
+      const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+      const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, .022, 6), new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        uniforms: { uTime: time, uDim: dim, uColor: { value: new THREE.Color(color) }, uSpeed: { value: speed } },
+        vertexShader: `varying float vT; void main(){ vT = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `varying float vT; uniform float uTime, uDim, uSpeed; uniform vec3 uColor;
+          void main(){
+            float pulse = pow(fract(vT * 2.5 - uTime * uSpeed), 14.0);
+            float a = (.12 + .9 * pulse) * smoothstep(0.0, .3, vT) * smoothstep(1.0, .75, vT);
+            gl_FragColor = vec4(uColor * (1.0 + pulse), a * uDim);
+          }`,
+      }));
+      scene.add(mesh);
+    };
+    bridge([[PEAK * .3 - 3, -3.2, -7], [PEAK * .5 - 1, 1, -14], [PEAK * .8, 4, -23], [PEAK, 6.4, -33]], "#ffcf5c", .09);
+    bridge([[PEAK * .3 - .5, -3.4, -7], [PEAK * .5 + 1.2, .5, -14], [PEAK * .8 + 1.6, 3.4, -23], [PEAK + 1.4, 5.8, -33]], "#9aa3ad", .07);
+
+    // ---- her selendang: sheer gold silk with songket borders, drifting on the mountain wind ----
+    const selendang = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 220, 1), new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: time, uDim: dim, uY: { value: small ? 8.2 : 7.4 } },
+      vertexShader: `
+        uniform float uTime, uY; varying vec2 vUv; varying float vSheen;
+        vec3 path(float t){
+          float T = uTime * .12;
+          return vec3(mix(-16.0, 16.0, t),
+                      uY + 1.1 * sin(t * 5.5 + T * 2.0) + .5 * sin(t * 12.0 - T * 3.1),
+                      -17.0 + 3.0 * sin(t * 3.7 + T * 1.3));
+        }
+        void main(){
+          vUv = uv;
+          float t = uv.x;
+          vec3 p = path(t), tg = normalize(path(t + .002) - p);
+          vec3 side = normalize(cross(tg, vec3(0.0, 0.0, 1.0)));
+          vec3 nrm = cross(side, tg);
+          float tw = t * 8.0 + uTime * .5;                                  // the silk twists as it flows
+          vec3 w = side * cos(tw) + nrm * sin(tw);
+          p += w * (uv.y - .5) * .62 * (.3 + .7 * sin(3.14159 * t));
+          vSheen = abs(cos(tw));
+          gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: `
+        uniform float uTime, uDim; varying vec2 vUv; varying float vSheen;
+        void main(){
+          float ends = smoothstep(0.0, .1, vUv.x) * smoothstep(1.0, .9, vUv.x);
+          float sheen = pow(vSheen, 3.0);
+          float shimmer = pow(.5 + .5 * sin(vUv.x * 46.0 - uTime * 1.8), 10.0);
+          float border = smoothstep(.035, 0.0, abs(vUv.y - .1)) + smoothstep(.035, 0.0, abs(vUv.y - .9));   // songket edge
+          vec3 col = mix(vec3(.85, .5, .1), vec3(1.0, .88, .55), sheen) + vec3(1.0, .78, .3) * border;
+          float a = (.03 + .1 * sheen + .1 * shimmer + .3 * border) * ends;
+          gl_FragColor = vec4(col, a * uDim);
+        }`,
+    }));
+    selendang.frustumCulled = false;
+    scene.add(selendang);
+
+    // ---- gold dust rising through the night ----
+    const dN = small ? 350 : 700, dPos = [], dR = [];
+    for (let i = 0; i < dN; i++) { dPos.push((Math.random() - .5) * 26, Math.random() * 11 - 1, -Math.random() * 18 + 4); dR.push(Math.random()); }
+    const dGeo = new THREE.BufferGeometry();
+    dGeo.setAttribute("position", new THREE.Float32BufferAttribute(dPos, 3));
+    dGeo.setAttribute("aRand", new THREE.Float32BufferAttribute(dR, 1));
+    scene.add(new THREE.Points(dGeo, pointMat({ vertex: `
+      attribute float aRand; uniform float uTime, uPR; varying float vA;
+      void main(){
+        vec3 p = position;
+        p.y = mod(p.y + uTime * (.08 + aRand * .18) + 1.0, 11.0) - 1.0;
+        p.x += sin(uTime * .3 + aRand * 20.0) * .6;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        vA = (.35 + .65 * pow(.5 + .5 * sin(uTime * (1.5 + aRand * 3.0) + aRand * 30.0), 3.0)) * smoothstep(-1.0, 1.5, p.y) * smoothstep(10.0, 7.0, p.y);
+        gl_PointSize = (1.5 + aRand * 2.5) * uPR * 12.0 / -mv.z;
+      }` })));
+
+
+    // ---- red rose petals drifting down through the scene ----
+    const petalTex = (() => {
+      const c = document.createElement("canvas"); c.width = 128; c.height = 160;
+      const g = c.getContext("2d");
+      g.beginPath(); g.moveTo(64, 154);
+      g.bezierCurveTo(8, 122, -2, 42, 40, 14); g.quadraticCurveTo(64, 0, 88, 14); g.bezierCurveTo(130, 42, 120, 122, 64, 154);
+      const grd = g.createRadialGradient(64, 104, 4, 64, 90, 90);
+      grd.addColorStop(0, "#c62a40"); grd.addColorStop(.5, "#8a1426"); grd.addColorStop(1, "#33050c");
+      g.fillStyle = grd; g.fill();
+      g.lineWidth = 3; g.strokeStyle = "rgba(255, 211, 77, .85)"; g.stroke();
+      g.beginPath(); g.moveTo(64, 148); g.quadraticCurveTo(58, 86, 64, 30);
+      g.lineWidth = 1.5; g.strokeStyle = "rgba(255, 211, 77, .35)"; g.stroke();
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+    const PN = small ? 14 : 24;
+    const petals = new THREE.InstancedMesh(
+      new THREE.PlaneGeometry(.3, .375),
+      new THREE.MeshBasicMaterial({ map: petalTex, transparent: true, side: THREE.DoubleSide, depthWrite: false }), PN);
+    const pData = Array.from({ length: PN }, () => ({
+      x: (Math.random() - .5) * 16, y: Math.random() * 11, z: 3 - Math.random() * 11,
+      s: .6 + Math.random() * .6, sp: .22 + Math.random() * .3, rx: Math.random() * 6, ry: Math.random() * 6, ph: Math.random() * 6,
+    }));
+    const dummy = new THREE.Object3D();
+    const updatePetals = (t) => {
+      pData.forEach((d, i) => {
+        const y = 9.5 - ((d.y + t * d.sp) % 11);
+        dummy.position.set(d.x + Math.sin(t * .45 + d.ph) * .9, y, d.z + Math.cos(t * .3 + d.ph) * .4);
+        dummy.rotation.set(d.rx + t * .7, d.ry + t * .45, d.ph + t * .25);
+        dummy.scale.setScalar(d.s);
+        dummy.updateMatrix();
+        petals.setMatrixAt(i, dummy.matrix);
+      });
+      petals.instanceMatrix.needsUpdate = true;
+    };
+    scene.add(petals);
+
+    // ---- bloom ----
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), small ? .75 : .9, .6, .32);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+
+    let lastW = 0, lastH = 0;
+    const resize = (force) => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!force && w === lastW && Math.abs(h - lastH) < 120) return;   // ignore mobile URL-bar show/hide
+      lastW = w; lastH = h;
+      renderer.setSize(w, h, false);
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(w, h);
+      bloom.resolution.set(w / 2, h / 2);
+      camera.aspect = w / h;
+      camera.fov = w < 700 ? 60 : 48;
+      camera.updateProjectionMatrix();
+    };
+    resize(true);
+    addEventListener("resize", () => resize(false));
+
+    // if iOS/Android drops the GPU context, fall back to the CSS background
+    let dead = false;
+    canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); dead = true; canvas.style.display = "none"; });
+
+    // ---- parallax from mouse / phone tilt, camera rises as you scroll ----
+    const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+    addEventListener("pointermove", e => { target.x = (e.clientX / innerWidth - .5) * 2; target.y = (e.clientY / innerHeight - .5) * 2; });
+    addEventListener("deviceorientation", e => {
+      if (e.gamma == null) return;
+      target.x = Math.max(-1, Math.min(1, e.gamma / 30));
+      target.y = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+    });
+
+    // slow down while the guest is typing so the keyboard stays snappy
+    let typing = false;
+    addEventListener("focusin", e => { typing = e.target.matches("input, textarea, select"); });
+    addEventListener("focusout", () => { typing = false; });
+
+    // adaptive quality: measure real fps for a few seconds, then step down on weak phones
+    let useBloom = true, n = 0, skip = 0, measured = 0, tStart = 0, nStart = 0;
+    const tune = (now) => {
+      n++;
+      if (n === 5) { tStart = now; nStart = n; }   // skip shader-compile jank
+      if (!measured && n > 5 && now - tStart > 2500) {
+        measured = 1000 * (n - nStart) / (now - tStart);
+        if (measured < 45 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); pr.value = 1; resize(true); }
+        if (measured < 28) useBloom = false;
+      }
+    };
+
+    // keep the moon centred under the arch's apex on every screen shape
+    const archEl = document.querySelector(".arch"), v3 = new THREE.Vector3(), dir = new THREE.Vector3();
+    const placeMoon = () => {
+      const r = archEl.getBoundingClientRect();
+      if (!r.width) return;
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      const cx = r.left + r.width / 2, cy = r.top + ((100 + 34) / 444) * r.height;   // arch svg y=100, just under the apex
+      camera.updateMatrixWorld();
+      v3.set(cx / W * 2 - 1, 1 - cy / H * 2, .5).unproject(camera);
+      dir.copy(v3).sub(camera.position).normalize();
+      moonGroup.position.copy(camera.position).addScaledVector(dir, (MOON_Z - camera.position.z) / dir.z);
+      const worldPerPx = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.position.z - MOON_Z) / H;
+      moonGroup.scale.setScalar(r.width * .22 * worldPerPx / 3.5);                   // halo ≈ 44% of arch width
+    };
+
+    const clock = new THREE.Clock();
+    const frame = (now = performance.now()) => {
+      if (dead) return;
+      if (!reduceMotion) requestAnimationFrame(frame);
+      if (typing && (skip++ & 1)) return;           // half rate while typing
+      if (!typing) tune(now);
+      time.value = reduceMotion ? 8 : clock.getElapsedTime();
+      const s = Math.min(scrollY / innerHeight, 2.5);
+      cur.x += (target.x - cur.x) * .04; cur.y += (target.y - cur.y) * .04;
+      camera.position.x = cur.x * .9;
+      camera.position.y = base.y + s * 1.1 - cur.y * .25;
+      camera.lookAt(cur.x * .3, base.look + s * .5, 0);
+      placeMoon();
+      dim.value = 1 - Math.min(s, 1) * .35;
+      halo.rotation.z = time.value * .03;
+      updatePetals(time.value);
+      updateShips(time.value);
+      if (useBloom) composer.render(); else renderer.render(scene, camera);
+    };
+    frame();
+    if (reduceMotion) { addEventListener("scroll", () => frame(), { passive: true }); addEventListener("resize", () => frame()); }
+  }
+
+  try { init(); } catch (e) { console.warn("WebGL background disabled:", e); }
+</script>
+</body>
+</html>
